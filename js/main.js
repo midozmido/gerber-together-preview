@@ -14,6 +14,7 @@
   const small = matchMedia('(max-width: 600px)').matches;
   const hdr = $('#hdr'), hero = $('#hero'), fig = $('.fig'), pen = $('.pen');
   const st = $('#st'), pc = $('#pc');
+  const wa = $('.wa'), pre = $('#pre'), veil = $('#veil');
 
   /* ================= الهيدر والمنيو ================= */
   const onScroll = () => hdr.classList.toggle('solid', scrollY > 10);
@@ -165,13 +166,12 @@
     .from('.trust li', { autoAlpha: 0, y: 22, duration: 0.6, stagger: 0.07 }, 1.2)
     .from('.dstat', { autoAlpha: 0, duration: 0.5 }, T)
     .add(draw, T)
-    .call(() => { const w = matchMedia('(min-width: 901px)').matches; st.textContent = w ? 'اكتملت الرسمة — انزل لتظهر الماكينة' : 'اكتملت الرسمة'; pc.textContent = w ? '↓' : ''; }, null, D);
+    .call(() => { st.textContent = 'جاري الطباعة'; pc.textContent = '0%'; }, null, D);
 
   // مشهد السكرول: خط المسح بيحوّل الرسمة لصورة حقيقية
   const buildReveal = () => {
     const tl = gsap.timeline({ paused: true, defaults: { ease: 'none' } });
-    tl.to('.dstat', { autoAlpha: 0, duration: 0.06 }, 0)
-      .to('.scan', { opacity: 1, duration: 0.04 }, 0)
+    tl.to('.scan', { opacity: 1, duration: 0.04 }, 0)
       .to(fig, { '--hx': '104%', '--photo': '120%', duration: 0.6, ease: 'power1.inOut' }, 0.02)
       .to('.floor', { opacity: 1, duration: 0.4 }, 0.15)
       .to('.inked', { opacity: 0, duration: 0.3 }, 0.34)
@@ -179,18 +179,29 @@
       .to('.call path', { strokeDashoffset: 0, duration: 0.16, stagger: 0.04, ease: 'power1.out' }, 0.62)
       .to('.call circle', { scale: 1, duration: 0.1, stagger: 0.04, ease: 'back.out(3)' }, 0.62)
       .to(lbls, { autoAlpha: 1, duration: 0.12, stagger: 0.04 }, 0.72)
-      .to(fig, { scale: 1.04, duration: 0.25, ease: 'power1.inOut' }, 0.75);
+      .to(fig, { scale: 1.04, duration: 0.25, ease: 'power1.inOut' }, 0.75)
+      .to('.dstat', { autoAlpha: 0, duration: 0.12 }, 0.88);
+    // حالة الطباعة تحت الماكينة بتمشي مع خط المسح
+    tl.eventCallback('onUpdate', () => {
+      if (intro.progress() < 1) return;
+      const p = tl.progress();
+      if (p < 0.62) { st.textContent = 'جاري الطباعة'; pc.textContent = Math.round((p / 0.62) * 100) + '%'; }
+      else { st.textContent = 'جاهزة للإنتاج'; pc.textContent = '✓'; }
+    });
     return tl;
   };
 
+  // الهيرو بيكمّل لوحده: رسم ← خط مسح ← الصورة الحقيقية، من غير سكرول ومن غير تثبيت
+  const reveal = buildReveal();
+  const playReveal = () => gsap.to(reveal, { progress: 1, duration: 3.2, ease: 'power1.inOut', delay: 0.25 });
+  if (still) reveal.progress(1, false);
+  else if (seekScroll !== null) reveal.progress(seekScroll, false);
+  else if (seekIntro === null) intro.eventCallback('onComplete', playReveal);
+
+  // عمق: الطبقات بتتحرك مع الماوس على الديسكتوب
   const mm = gsap.matchMedia();
-  mm.add('(min-width: 901px)', () => {
-    const tl = buildReveal();
-    if (still) { tl.progress(1, false); return; }
-    if (seekScroll !== null) { tl.progress(seekScroll, false); return; }
-    if (seekIntro !== null) return;
-    ScrollTrigger.create({ trigger: hero, start: () => 'top ' + hdr.offsetHeight, end: '+=110%', pin: true, scrub: 0.8, animation: tl, anticipatePin: 1, invalidateOnRefresh: true });
-    if (!matchMedia('(pointer: fine)').matches) return;
+  mm.add('(min-width: 901px) and (pointer: fine)', () => {
+    if (still) return;
     const layers = $$('[data-depth]', hero).map((el) => ({
       d: +el.dataset.depth,
       x: gsap.quickTo(el, 'x', { duration: 1, ease: 'power3.out' }),
@@ -200,14 +211,6 @@
     hero.addEventListener('mousemove', move);
     return () => hero.removeEventListener('mousemove', move);
   });
-  mm.add('(max-width: 900px)', () => {
-    const tl = buildReveal();
-    if (still) { tl.progress(1, false); return; }
-    if (seekScroll !== null) { tl.progress(seekScroll, false); return; }
-    if (seekIntro !== null) return;
-    const go = () => gsap.to(tl, { progress: 1, duration: 3, ease: 'power1.inOut', delay: 0.3 });
-    if (intro.progress() === 1) go(); else intro.eventCallback('onComplete', go);
-  });
 
   const start = () => {
     gsap.set(hero, { visibility: 'visible' });
@@ -216,9 +219,60 @@
     if (seekIntro !== null) { intro.time(seekIntro, false); renderPen(); return; }
     intro.play();
     addEventListener('scroll', () => { if (intro.progress() < 1) intro.timeScale(9); }, { once: true, passive: true });
+    // زرار واتساب: يدخل بعد البريلودر، ويفتح اسمه شوية وبعدين يقفل
+    gsap.from('.wa', { scale: 0, autoAlpha: 0, duration: 0.7, delay: 1.2, ease: 'back.out(2)', transformOrigin: '30px 50%' });
+    gsap.delayedCall(2, () => wa.classList.add('open'));
+    gsap.delayedCall(7, () => wa.classList.remove('open'));
   };
+
+  /* ================= البريلودر: دخول وخروج ناعم ================= */
+  const runPre = (assets) => new Promise((resolve) => {
+    let finished = false;
+    const finish = () => { if (finished) return; finished = true; root.classList.remove('is-loading'); pre && pre.remove(); resolve(); };
+    if (!pre || still) return finish();
+    const bar = $('.pre-bar i', pre), head = $('.pre-head', pre), big = $('.pre-big', pre);
+    let loaded = 0;
+    assets.forEach((a) => Promise.resolve(a).then(() => loaded++, () => loaded++));
+    const t0 = performance.now(), MIN = 1700, MAX = 6500, shown = { v: 0 };
+    gsap.timeline({ defaults: { ease: 'power3.out' } })
+      .from('.pre-logo', { autoAlpha: 0, y: 18, filter: 'blur(8px)', duration: 1 })
+      .from('.pre-meta', { autoAlpha: 0, duration: 0.6 }, 0.25)
+      .from(big, { autoAlpha: 0, x: -30, duration: 0.9 }, 0.2);
+    const tick = () => {
+      const el = performance.now() - t0;
+      let goal = Math.min(assets.length ? loaded / assets.length : 1, el / MIN);
+      if (el > MAX) goal = 1;
+      shown.v += (goal - shown.v) * 0.09;
+      if (goal === 1 && 1 - shown.v < 0.004) shown.v = 1;
+      bar.style.transform = `scaleX(${shown.v})`;
+      head.style.right = shown.v * 100 + '%';
+      big.textContent = String(Math.round(shown.v * 100)).padStart(2, '0');
+      if (shown.v === 1) { gsap.ticker.remove(tick); exit(); }
+    };
+    const exit = () => gsap.timeline({ onComplete: finish })
+      .to('.pre-in, .pre-big', { autoAlpha: 0, y: -24, duration: 0.55, ease: 'power2.in', stagger: 0.05 })
+      .call(() => { root.classList.remove('is-loading'); resolve(); })
+      .to(pre, { clipPath: 'inset(0% 0% 100% 0%)', duration: 1.1, ease: 'power4.inOut' }, '<');
+    gsap.ticker.add(tick);
+    setTimeout(() => { if (!finished && document.visibilityState === 'hidden') finish(); }, MAX + 2500);
+  });
+
+  // الخروج من الصفحة: ستارة كحلي بتغطي بنعومة
+  const leave = (href) => { if (still) { location.href = href; return; } gsap.to(veil, { autoAlpha: 1, duration: 0.45, ease: 'power2.inOut', onComplete: () => { location.href = href; } }); };
+  document.addEventListener('click', (e) => {
+    const a = e.target.closest('a[href]');
+    if (!a || e.defaultPrevented || e.metaKey || e.ctrlKey || e.shiftKey || a.target === '_blank') return;
+    const href = a.getAttribute('href');
+    if (/^(#|tel:|mailto:|javascript:)/.test(href)) return;
+    const url = new URL(a.href, location.href);
+    if (url.origin === location.origin && url.pathname === location.pathname) return;
+    e.preventDefault(); leave(a.href);
+  });
+  addEventListener('beforeunload', () => { veil && (veil.style.transition = 'opacity .3s', veil.style.visibility = 'visible', veil.style.opacity = '1'); });
+  addEventListener('pageshow', (e) => { if (e.persisted && veil) gsap.set(veil, { autoAlpha: 0 }); });
   const imgs = $$('.fig img').map((i) => (i.decode ? i.decode().catch(() => {}) : 0));
-  if (flat) start(); else Promise.race([Promise.all([document.fonts ? document.fonts.ready : 0, ...imgs]), new Promise((r) => setTimeout(r, 2500))]).then(start);
+  if (flat) { pre && pre.remove(); root.classList.remove('is-loading'); start(); }
+  else runPre([document.fonts ? document.fonts.ready : 0, ...imgs, new Promise((r) => (document.readyState === 'complete' ? r() : addEventListener('load', r, { once: true })))]).then(start);
   addEventListener('resize', renderPen);
 
   if (still) return;
