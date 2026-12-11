@@ -798,21 +798,28 @@ html.is-loading,html.is-loading body{overflow:hidden}
   .seam{height:120px}
   body{font-size:16.5px}
   .hero-in{gap:28px}
-  .cta-row{width:100%;flex-wrap:nowrap;gap:10px}
-  .cta-row .btn{flex:1;min-width:0;padding:0 8px;height:56px;font-size:15.5px}
+  .cta-row{width:100%;flex-direction:column;flex-wrap:nowrap;align-items:stretch;gap:12px}
+  .cta-row .btn{width:100%;flex:none;height:54px;padding:0 18px;font-size:15.5px}
       .trust b{font-size:14.5px}.trust span{font-size:12.5px}
   .trust svg{width:26px;height:26px}
   .bigmq-track{font-size:38px}
   .facts b{font-size:36px}
   .facts li:nth-child(even){padding-inline-start:18px}
   .mach-side .btn{align-self:stretch}
-  .fgrid,.tgrid,.tgrid-3,.fgrid-3,.steps-3,.ftr-grid{grid-template-columns:minmax(0,1fr)}
-  .ph-facts{grid-template-columns:minmax(0,1fr)}.ph-facts li:nth-child(odd){padding-inline-end:0}
+  .fgrid,.tgrid,.tgrid-3,.fgrid-3,.steps-3{grid-template-columns:minmax(0,1fr)}
+  .ftr-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:28px 18px}.ftr-brand,.ftr-grid .ftr-col:last-child{grid-column:1/-1}
+  .ftr-col{font-size:13.5px}
+  .ph-facts{grid-template-columns:repeat(2,minmax(0,1fr));column-gap:14px}
+  .ph-facts li{gap:10px;padding:14px 0}.ph-facts li:nth-child(odd){padding-inline-end:0}
+  .ph-facts svg{width:24px;height:24px}.ph-facts b{font-size:14px}.ph-facts span{font-size:12px}
   .cta-band{border-radius:24px}.cb-a,.cb-a .btn{width:100%}
   .trk-foot .btn{width:100%}
-  .phero .cta-row .btn{flex:1}
+
   .tag-en{display:none}
-  .trk-tab{padding:12px;gap:10px}.trk-ic{width:38px;height:38px;border-radius:12px}.trk-tab b{font-size:13px}.trk-tab em{display:none}
+  .trk-tabs{grid-template-columns:minmax(0,1fr);gap:8px}
+  .trk-tab{padding:12px 14px;gap:12px}.trk-ic{width:40px;height:40px;border-radius:12px}.trk-tab b{font-size:14px}.trk-tab em{display:block;font-size:18px}
+  .trk-panel{padding:22px 18px}
+  .trk-box{padding:14px;padding-inline-start:46px}.trk-box>svg{inset-inline-start:14px;top:15px;width:20px;height:20px}
   .trk-grid,.trk-stages ol,.steps{grid-template-columns:minmax(0,1fr)}
   .trk-stages li:not(:last-child)::after{display:none}
   .trk-panel{border-radius:24px}
@@ -827,12 +834,13 @@ html.is-loading,html.is-loading body{overflow:hidden}
   .qf-nav .qf-next{min-width:0;flex:1}
   .pp{opacity:.6}.p1,.p3,.p5,.p6{width:120px;height:140px}
   .tape{height:34px}
-  .pstats li{padding-inline-end:8px}.pstats li+li{padding-inline-start:12px}
-  .pstats b{font-size:26px}.pstats li:nth-child(2) b{font-size:15px}.pstats b em{font-size:12px}.pstats li>span{font-size:12.5px}
+  .pstats li{padding:18px 6px;text-align:center}.pstats li+li{padding-inline-start:6px}
+  .pstats b{justify-content:center;font-size:24px}.pstats li:nth-child(2) b{font-size:14px;line-height:1.7}.pstats b em{font-size:12px}.pstats li>span{font-size:12px}
   .thumbs{grid-template-columns:1fr 1fr;gap:12px}
   .svc-item button span{font-size:20px}
-  .acad-stats{justify-content:space-between;gap:10px}
-  .acad-stats b{font-size:28px}.acad-stats span{font-size:13px}
+  .acad-stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0;padding-block:16px;border-block:1px solid var(--ll)}
+  .acad-stats li{padding-inline:6px;text-align:center}.acad-stats li+li{border-inline-start:1px solid var(--ll)}
+  .acad-stats b{font-size:24px;text-align:center}.acad-stats span{font-size:12px}
   .flow{grid-template-columns:1fr 1fr}
   .flow>div{padding:12px 10px;font-size:15px}
   .pts{grid-template-columns:1fr;gap:22px}
@@ -846,3 +854,45 @@ html.is-loading,html.is-loading body{overflow:hidden}
 
 /* وضع التصوير الثابت (?flat=1) */
 
+/* ===== موبايل: مسافات مريحة وتماثل (مراجعة الريسبونسيف) ===== */
+@media (max-width:600px){
+  .head.split{gap:18px;margin-bottom:28px}
+  h2{margin-top:12px}
+  .sec .lead{line-height:2}
+  /* شريط المميزات: الخامس في النص عشان الشكل متماثل */
+  .trust li:last-child{justify-content:center}
+  .trust li{gap:10px}
+  /* التعليق كان بيستخبى ورا الصورة الصغيرة */
+  .acad-media figcaption{display:none}
+  .acad-media{margin-bottom:56px}
+  .acad-copy .lead{margin-top:14px}
+  /* الكروت: مسافات داخلية أريح */
+  .step{padding:22px 20px}
+  .fcard,.tcard{padding:22px 20px}
+  .legal{padding:16px 18px}
+  .b2b{padding:24px 20px}
+  .cta-band{padding:28px 22px}
+  .pts li{padding-top:18px}
+  .counts li{padding:22px 16px}
+  .cx-list a,.cx-list li>div{padding:14px}
+  .qf{padding:24px 18px}
+  .phero .tag{line-height:1.7}
+  .crumbs{margin-bottom:14px}
+  .ftr-bot{gap:14px}
+  .wa{left:20px;bottom:20px;height:52px}.wa-i{width:52px;height:52px}
+}
+@media (max-width:380px){
+  .acad-stats b,.pstats b{font-size:21px}
+  .trk-tab b{font-size:13.5px}
+}
+/* تابلت (700–1024): الأقسام اللي فيها صورة + كلام تبقى عمودين متساويين بدل صورة ضخمة بعرض الشاشة */
+@media (min-width:700px) and (max-width:1024px){
+  .tr-intro,.skl,.story,.acad-split,.pat-in,.mach{grid-template-columns:repeat(2,minmax(0,1fr));gap:28px;align-items:center}
+  .skl{align-items:start}
+  .story-img img{aspect-ratio:4/4.6}
+  .mach-side{gap:22px}
+  /* أي 3 كروت تفضل 3 جنب بعض (مايتبقاش كارت لوحده في سطر) */
+  .steps-3,.tgrid-3,.fgrid-3{grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+  .tcard,.fcard,.steps-3 .step{padding:20px 18px}
+  .trust li:last-child{justify-content:center}
+}
