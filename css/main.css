@@ -102,16 +102,8 @@ h1 .in{display:block}
 h1 .l2{color:var(--yellow)}
 .sub{font-size:13.3px;line-height:1.9;color:#c5d5e1;max-width:520px}
 .cta-row{display:flex;gap:14px;flex-wrap:wrap}
-.hstats{display:flex;margin-top:clamp(0px,1vh,10px)}
-.hstats li{padding-inline:26px;border-inline-start:1px solid var(--ld)}
-.hstats li:first-child{padding-inline-start:0;border:0}
-.hstats b{display:flex;align-items:baseline;gap:6px;white-space:nowrap;font-weight:900;font-size:clamp(28px,2.6vw,40px);line-height:1}
-.hstats b .n{font-variant-numeric:tabular-nums}
 /* الأرقام والرموز تفضل بترتيبها (900+ مش +900) */
-.hstats .n,.facts b>span,.acad-stats b,.counts b{direction:ltr;unicode-bidi:isolate}
 .acad-stats b,.counts b{text-align:right}
-.hstats b em{font-style:normal;font-weight:700;font-size:15px;color:var(--yellow)}
-.hstats li>span{display:block;margin-top:8px;font-size:14.5px;color:var(--mute);line-height:1.4}
 
 .stage{position:relative;display:flex;flex-direction:column;align-items:center;justify-content:center}
 .fig{position:relative;width:min(100%,calc((100svh - var(--hh) - 250px)*1.5));aspect-ratio:1040/694;--photo:0%;--hx:-6%}
@@ -354,6 +346,21 @@ html.is-loading,html.is-loading body{overflow:hidden}
   .flow-cta{grid-column:1/-1}
 }
 
+/* ===== خدمة الباترون والتدريج ===== */
+.pat-in{display:grid;grid-template-columns:minmax(0,5.4fr) minmax(0,6.6fr);gap:clamp(32px,5vw,88px);align-items:center}
+.pat-copy .lead{margin-top:18px}
+.pstats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));margin-top:30px;border-top:1px solid var(--ll);border-bottom:1px solid var(--ll)}
+.pstats li{padding:22px 0 20px;padding-inline-end:18px}
+.pstats li+li{padding-inline-start:22px;border-inline-start:1px solid var(--ll)}
+.pstats b{display:flex;align-items:baseline;gap:6px;font-weight:900;font-size:clamp(28px,2.8vw,42px);line-height:1.1;color:var(--navy);white-space:nowrap}
+.pstats li:nth-child(2) b{font-size:clamp(18px,1.6vw,24px);font-weight:800;line-height:1.75}
+.pstats b em{font-style:normal;font-weight:700;font-size:15px;color:var(--gold)}
+.pstats li>span{display:block;margin-top:10px;font-size:14.5px;color:#5b6f7d;line-height:1.5}
+.pat-copy .cta-row{margin-top:30px}
+.btn.line{border:1.5px solid rgba(15,50,77,.22);color:var(--navy)}
+.btn.line:hover{border-color:var(--navy);background:rgba(15,50,77,.04)}
+.pat-media img{width:100%;aspect-ratio:4/3.1;object-fit:cover;border-radius:var(--r);box-shadow:0 40px 80px rgba(15,50,77,.22)}
+
 /* ===== موشن جرافيك الهوية: علامة اللوجو والمانيكان بيطفوا، وخطوط باترون بتترسم مع السكرول ===== */
 .sec>.wrap{position:relative;z-index:1}
 .deco{position:absolute;z-index:0;pointer-events:none;height:auto;will-change:transform}
@@ -403,7 +410,7 @@ html.is-loading,html.is-loading body{overflow:hidden}
   .trust li{padding:14px 0;border:0;border-bottom:1px solid var(--ld)}
   .trust li:nth-child(odd){padding-inline-end:12px}
   .trust li:last-child{grid-column:1/-1;border-bottom:0}
-  .head.split,.mach,.svc,.acad{grid-template-columns:1fr}
+  .head.split,.mach,.svc,.acad,.pat-in{grid-template-columns:1fr}
   .head.split{align-items:start;gap:16px}
   .svc{gap:0}
   .svc-stage{display:none}
@@ -429,16 +436,14 @@ html.is-loading,html.is-loading body{overflow:hidden}
   .hero-in{gap:28px}
   .cta-row{width:100%;flex-wrap:nowrap;gap:10px}
   .cta-row .btn{flex:1;min-width:0;padding:0 8px;height:56px;font-size:15.5px}
-  .hstats{width:100%;justify-content:space-between}
-  .hstats li{padding-inline:12px}
-  .hstats b{font-size:25px;white-space:nowrap;gap:4px}.hstats b em{font-size:12px}.hstats li>span{font-size:12.5px}
-  .lbl,.call{display:none}
-  .trust b{font-size:14.5px}.trust span{font-size:12.5px}
+      .trust b{font-size:14.5px}.trust span{font-size:12.5px}
   .trust svg{width:26px;height:26px}
   .bigmq-track{font-size:38px}
   .facts b{font-size:36px}
   .facts li:nth-child(even){padding-inline-start:18px}
   .mach-side .btn{align-self:stretch}
+  .pstats li{padding-inline-end:8px}.pstats li+li{padding-inline-start:12px}
+  .pstats b{font-size:26px}.pstats li:nth-child(2) b{font-size:15px}.pstats b em{font-size:12px}.pstats li>span{font-size:12.5px}
   .thumbs{grid-template-columns:1fr 1fr;gap:12px}
   .svc-item button span{font-size:20px}
   .acad-stats{justify-content:space-between;gap:10px}

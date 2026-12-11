@@ -183,8 +183,6 @@
     .from('h1 .in', { yPercent: 120, duration: 1, stagger: 0.14 }, 0.4)
     .from('.sub', { autoAlpha: 0, y: 18, duration: 0.8 }, 0.9)
     .from('.cta-row .btn', { autoAlpha: 0, y: 18, duration: 0.6, stagger: 0.1 }, 1.1)
-    .from('.hstats li', { autoAlpha: 0, y: 18, duration: 0.6, stagger: 0.1 }, 1.3)
-    .fromTo(counter, { v: 0 }, { v: 1, duration: 1.4, ease: 'power2.out', onUpdate: renderCount }, 1.3)
     .from('.trust li', { autoAlpha: 0, y: 22, duration: 0.6, stagger: 0.07 }, 1.2)
     .from('.dstat', { autoAlpha: 0, duration: 0.5 }, T)
     .add(draw, T)
@@ -368,7 +366,7 @@
     gsap.fromTo(o, { v: 0 }, { v: to, duration: 1.6, ease: 'power2.out', onUpdate: () => (el.textContent = Math.round(o.v) + suf),
       scrollTrigger: { trigger: el, start: 'top 92%', toggleActions: TA } });
   };
-  $$('.facts b > span, .acad-stats b, #counts b').forEach(countUp);
+  $$('.facts b > span, .pstats b > span, .acad-stats b, #counts b').forEach(countUp);
 
   gsap.from('.svc-item', { y: 30, autoAlpha: 0, duration: 0.7, stagger: 0.07, ease: 'power3.out', scrollTrigger: { trigger: '#svc', start: 'top 80%', toggleActions: TA } });
   gsap.fromTo('.svc-stage', { clipPath: 'inset(12% 12% 12% 12% round 34px)', scale: 0.94 }, { clipPath: 'inset(0% 0% 0% 0% round 28px)', scale: 1, ease: 'none',
