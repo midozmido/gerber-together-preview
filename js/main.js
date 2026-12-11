@@ -341,7 +341,7 @@
 
   // الصور والفيديوهات: بتتفتح من جوه للبرا مع السكرول، وجواها بارالاكس
   $$('[data-clip]').forEach((el) => {
-    gsap.fromTo(el, { clipPath: 'inset(14% 10% 14% 10% round 34px)' }, { clipPath: 'inset(-12% -12% -12% -12% round 0px)', ease: 'none',
+    gsap.fromTo(el, { clipPath: 'inset(14% 10% 14% 10% round 34px)' }, { clipPath: 'inset(-45% -45% -45% -45% round 0px)', ease: 'none',
       scrollTrigger: { trigger: el, start: 'top 96%', end: 'top 42%', scrub: 0.6 } });
     const media = $('video, img', el);
     media && gsap.fromTo(media, { scale: 1.18, yPercent: -4 }, { scale: 1.02, yPercent: 4, ease: 'none', scrollTrigger: { trigger: el, start: 'top bottom', end: 'bottom top', scrub: true } });
