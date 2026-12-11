@@ -155,7 +155,7 @@ h1 .l2{color:var(--yellow)}
 .sec{position:relative;padding-block:clamp(84px,8.5vw,136px);overflow:clip}
 .sec.light{background:var(--bg)}
 .sec.dark{background:linear-gradient(180deg,var(--deep),var(--night));color:#fff}
-.sec.dark::before{content:"";position:absolute;inset:0;background:url(../assets/brand/tile-w.svg) 0 0/200px 200px;-webkit-mask-image:linear-gradient(180deg,#000,transparent 70%);mask-image:linear-gradient(180deg,#000,transparent 70%);pointer-events:none}
+.sec.dark::before{content:"";position:absolute;inset:0;background:url(../assets/brand/tile-w.svg) 0 0/200px 200px;-webkit-mask-image:linear-gradient(180deg,#000,transparent 70%);mask-image:linear-gradient(180deg,#000,transparent 70%);pointer-events:none;opacity:.65}
 .sec.dark>.wrap{position:relative}
 .tag{display:inline-flex;align-items:center;gap:10px;font-weight:700;font-size:15.5px;color:var(--gold)}
 .tag::before{content:"";width:8px;height:8px;background:var(--yellow);rotate:45deg}
