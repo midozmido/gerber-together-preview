@@ -17,17 +17,30 @@
   const wa = $('.wa'), pre = $('#pre'), veil = $('#veil');
 
   /* ================= الهيدر والمنيو ================= */
-  const onScroll = () => hdr.classList.toggle('solid', scrollY > 10);
+  // شفاف فوق الهيرو، زجاجي بعد كده، وبيستخبى وانت نازل ويرجع أول ما تطلع
+  let lastY = scrollY;
+  const onScroll = () => {
+    const y = scrollY;
+    hdr.classList.toggle('top', y < 30);
+    if (!root.classList.contains('menu-open')) {
+      if (y > 420 && y > lastY + 6) hdr.classList.add('hide');
+      else if (y < lastY - 6 || y < 420) hdr.classList.toggle('hide', false);
+    }
+    lastY = y;
+  };
   addEventListener('scroll', onScroll, { passive: true });
   onScroll();
+  const prog = $('.hdr-prog');
+  ScrollTrigger.create({ start: 0, end: 'max', onUpdate: (s) => (prog.style.transform = `scaleX(${s.progress})`) });
 
   const menu = $('#menu'), burger = $('#burger');
   const menuTl = gsap.timeline({ paused: true, defaults: { ease: 'power3.out' } })
     .to(menu, { autoAlpha: 1, duration: 0.25 }, 0)
-    .from('.menu nav a', { y: 24, autoAlpha: 0, duration: 0.45, stagger: 0.05 }, 0.06)
+    .from('.menu nav a', { x: 40, autoAlpha: 0, duration: 0.55, stagger: 0.06 }, 0.06)
     .from('.menu-foot > *', { y: 16, autoAlpha: 0, duration: 0.4, stagger: 0.06 }, 0.26);
   const setMenu = (open) => {
     root.classList.toggle('menu-open', open);
+    if (open) hdr.classList.toggle('hide', false);
     burger.setAttribute('aria-expanded', open);
     burger.setAttribute('aria-label', open ? 'إغلاق القائمة' : 'فتح القائمة');
     menu.setAttribute('aria-hidden', !open);
@@ -47,10 +60,20 @@
     scrollTo({ top, behavior: still ? 'auto' : 'smooth' });
   }));
 
-  const links = $$('.nav a');
+  // مؤشر دهبي بيتزحلق تحت الرابط النشط، ويتبع الماوس
+  const nav = $('.nav'), ind = $('.nav-ind'), links = $$('.nav a');
+  const moveInd = (a) => {
+    if (!a) { ind.style.opacity = 0; return; }
+    const n = nav.getBoundingClientRect(), r = a.getBoundingClientRect();
+    ind.style.left = r.left - n.left + 'px'; ind.style.width = r.width + 'px'; ind.style.opacity = 1;
+  };
+  const activeLink = () => links.find((l) => l.classList.contains('on'));
+  links.forEach((l) => l.addEventListener('mouseenter', () => moveInd(l)));
+  nav.addEventListener('mouseleave', () => moveInd(activeLink()));
+  addEventListener('resize', () => moveInd(activeLink()));
   $$('main section[id]').forEach((sec) => ScrollTrigger.create({
     trigger: sec, start: 'top 50%', end: 'bottom 50%',
-    onToggle: (self) => links.forEach((l) => { if (l.getAttribute('href') === '#' + sec.id) l.classList.toggle('on', self.isActive); }),
+    onToggle: (self) => { links.forEach((l) => { if (l.getAttribute('href') === '#' + sec.id) l.classList.toggle('on', self.isActive); }); moveInd(activeLink()); },
   }));
 
   /* ================= الفيديوهات: تحميل وتشغيل عند الظهور ================= */
@@ -154,7 +177,7 @@
   const T = 0.9, D = T + draw.labels.drawn;
   const intro = gsap.timeline({ paused: true, defaults: { ease: 'power3.out' } });
   intro
-    .from(hdr, { yPercent: -100, duration: 0.8 }, 0)
+    .from('.hdr-in', { y: -30, autoAlpha: 0, duration: 0.9 }, 0)
     .from('.hero-bg .grid, .hero-bg .glow', { autoAlpha: 0, duration: 1.4, ease: 'none' }, 0)
     .from('.pc', { autoAlpha: 0, scale: 0.8, duration: 1.4, stagger: 0.2 }, 0.4)
     .from('.chip', { autoAlpha: 0, y: 16, duration: 0.7 }, 0.3)
@@ -285,28 +308,115 @@
 
   if (still) return;
 
-  /* ================= ظهور الأقسام ================= */
-  $$('.sec .tag').forEach((el) => gsap.from(el, { x: 24, autoAlpha: 0, duration: 0.8, ease: 'power3.out', scrollTrigger: { trigger: el, start: 'top 90%' } }));
-  $$('.rh').forEach((el) => gsap.from(el, { y: 44, autoAlpha: 0, clipPath: 'inset(0 0 100% 0)', duration: 1.1, ease: 'power3.out', scrollTrigger: { trigger: el, start: 'top 90%' } }));
-  $$('[data-r]').forEach((el) => gsap.from(el, { y: 28, autoAlpha: 0, duration: 0.9, ease: 'power3.out', scrollTrigger: { trigger: el, start: 'top 92%' } }));
-  $$('[data-rs]').forEach((el) => gsap.from(el.children, { y: 28, autoAlpha: 0, duration: 0.8, stagger: 0.08, ease: 'power3.out', scrollTrigger: { trigger: el, start: 'top 90%' } }));
+  /* ================= موشن السكرول: بيشتغل وانت نازل، ويرجع بالعكس وانت طالع ================= */
+  const TA = 'play none none reverse';
+  const desk = matchMedia('(min-width: 1025px)').matches;
+  const fine = matchMedia('(pointer: fine)').matches;
+
+  // العناوين بتتقسم لكلمات وتطلع كلمة كلمة — من غير أي قص للحروف
+  const splitWords = (el) => {
+    const walk = (node) => [...node.childNodes].forEach((c) => {
+      if (c.nodeType === 3) {
+        const frag = document.createDocumentFragment();
+        c.textContent.split(/(\s+)/).forEach((s) => {
+          if (!s) return;
+          if (/^\s+$/.test(s)) { frag.append(s); return; }
+          const w = document.createElement('span'), i = document.createElement('span');
+          w.className = 'w'; i.className = 'wi'; i.textContent = s; w.append(i); frag.append(w);
+        });
+        c.replaceWith(frag);
+      } else if (c.nodeType === 1 && c.tagName !== 'BR') walk(c);
+    });
+    walk(el);
+    return $$('.wi', el);
+  };
+  $$('.rh, .panel h2').forEach((el) => {
+    gsap.from(splitWords(el), { yPercent: 80, autoAlpha: 0, rotate: -5, filter: 'blur(8px)', duration: 0.95, stagger: 0.06, ease: 'power3.out',
+      scrollTrigger: { trigger: el, start: 'top 88%', toggleActions: TA } });
+  });
+
+  $$('.sec .tag').forEach((el) => gsap.from(el, { x: 34, autoAlpha: 0, duration: 0.8, ease: 'power3.out', scrollTrigger: { trigger: el, start: 'top 90%', toggleActions: TA } }));
+  $$('[data-r]').forEach((el) => gsap.from(el, { y: 34, autoAlpha: 0, duration: 0.9, ease: 'power3.out', scrollTrigger: { trigger: el, start: 'top 92%', toggleActions: TA } }));
+  $$('[data-rs]').forEach((el) => {
+    if (desk && el.matches('.thumbs')) return;
+    gsap.from(el.children, { y: 34, autoAlpha: 0, duration: 0.8, stagger: 0.08, ease: 'power3.out', scrollTrigger: { trigger: el, start: 'top 90%', toggleActions: TA } });
+  });
+
+  // الصور والفيديوهات: بتتفتح من جوه للبرا مع السكرول، وجواها بارالاكس
   $$('[data-clip]').forEach((el) => {
-    gsap.from(el, { clipPath: 'inset(12% 9% 12% 9% round 28px)', autoAlpha: 0, duration: 1.3, ease: 'power3.out', scrollTrigger: { trigger: el, start: 'top 88%' } });
+    gsap.fromTo(el, { clipPath: 'inset(14% 10% 14% 10% round 34px)' }, { clipPath: 'inset(-12% -12% -12% -12% round 0px)', ease: 'none',
+      scrollTrigger: { trigger: el, start: 'top 96%', end: 'top 42%', scrub: 0.6 } });
     const media = $('video, img', el);
-    media && gsap.fromTo(media, { scale: 1.14 }, { scale: 1, ease: 'none', scrollTrigger: { trigger: el, start: 'top bottom', end: 'bottom top', scrub: true } });
+    media && gsap.fromTo(media, { scale: 1.18, yPercent: -4 }, { scale: 1.02, yPercent: 4, ease: 'none', scrollTrigger: { trigger: el, start: 'top bottom', end: 'bottom top', scrub: true } });
   });
   $$('[data-par]').forEach((el) => gsap.fromTo(el, { y: +el.dataset.par }, { y: -el.dataset.par, ease: 'none', scrollTrigger: { trigger: el, start: 'top bottom', end: 'bottom top', scrub: true } }));
 
-  gsap.from('.svc-item', { y: 26, autoAlpha: 0, duration: 0.7, stagger: 0.07, ease: 'power3.out', scrollTrigger: { trigger: '#svc', start: 'top 80%' } });
-  gsap.from('.svc-stage', { clipPath: 'inset(10% 10% 10% 10% round 28px)', autoAlpha: 0, duration: 1.3, ease: 'power3.out', scrollTrigger: { trigger: '#svc', start: 'top 78%' } });
-
-  $$('#counts b').forEach((b) => {
-    const o = { v: 0 }, to = +b.dataset.count;
-    gsap.to(o, { v: to, duration: 1.8, ease: 'power2.out', onUpdate: () => (b.textContent = Math.round(o.v)), scrollTrigger: { trigger: '#counts', start: 'top 90%' } });
+  // صور الماكينات الصغيرة: موجة بسرعات مختلفة على الديسكتوب، وميلان 3D مع الماوس
+  if (desk) {
+    $$('.thumbs li').forEach((li, i) => gsap.fromTo(li, { y: 60 + (i % 3) * 45, autoAlpha: 0 }, { y: 0, autoAlpha: 1, ease: 'none',
+      scrollTrigger: { trigger: '.thumbs', start: 'top 98%', end: 'top 55%', scrub: 0.8 } }));
+  }
+  if (fine) $$('.thumbs li').forEach((li) => {
+    li.addEventListener('mousemove', (ev) => { const r = li.getBoundingClientRect(); gsap.to(li, { rotateY: ((ev.clientX - r.left) / r.width - 0.5) * 14, rotateX: -((ev.clientY - r.top) / r.height - 0.5) * 14, transformPerspective: 700, duration: 0.4 }); });
+    li.addEventListener('mouseleave', () => gsap.to(li, { rotateX: 0, rotateY: 0, duration: 0.7, ease: 'power3.out' }));
   });
-  gsap.from('#counts', { y: 34, autoAlpha: 0, duration: 0.9, ease: 'power3.out', scrollTrigger: { trigger: '#counts', start: 'top 92%' } });
-  gsap.fromTo('.why-bg', { yPercent: -7, scale: 1.12 }, { yPercent: 7, scale: 1.12, ease: 'none', scrollTrigger: { trigger: '#why', start: 'top bottom', end: 'bottom top', scrub: true } });
-  gsap.from('.panel-c > *', { y: 28, autoAlpha: 0, duration: 0.8, stagger: 0.09, ease: 'power3.out', scrollTrigger: { trigger: '.panel', start: 'top 78%' } });
+
+  // الأرقام بتعدّ وانت نازل، وترجع للصفر وانت طالع
+  const countUp = (el) => {
+    const m = el.textContent.trim().match(/^(\d+)(.*)$/);
+    if (!m || m[2].startsWith(':')) return;
+    const to = +m[1], suf = m[2], o = { v: 0 };
+    gsap.fromTo(o, { v: 0 }, { v: to, duration: 1.6, ease: 'power2.out', onUpdate: () => (el.textContent = Math.round(o.v) + suf),
+      scrollTrigger: { trigger: el, start: 'top 92%', toggleActions: TA } });
+  };
+  $$('.facts b > span, .acad-stats b, #counts b').forEach(countUp);
+
+  gsap.from('.svc-item', { y: 30, autoAlpha: 0, duration: 0.7, stagger: 0.07, ease: 'power3.out', scrollTrigger: { trigger: '#svc', start: 'top 80%', toggleActions: TA } });
+  gsap.fromTo('.svc-stage', { clipPath: 'inset(12% 12% 12% 12% round 34px)', scale: 0.94 }, { clipPath: 'inset(0% 0% 0% 0% round 28px)', scale: 1, ease: 'none',
+    scrollTrigger: { trigger: '#svc', start: 'top 90%', end: 'top 30%', scrub: 0.6 } });
+
+  // "لماذا نحن": الخطوط بتترسم، والخلفية بارالاكس
+  gsap.fromTo('.pts li', { '--s': 0 }, { '--s': 1, duration: 1.1, stagger: 0.12, ease: 'power3.inOut', scrollTrigger: { trigger: '.pts', start: 'top 86%', toggleActions: TA } });
+  gsap.from('#counts', { y: 40, autoAlpha: 0, duration: 0.9, ease: 'power3.out', scrollTrigger: { trigger: '#counts', start: 'top 92%', toggleActions: TA } });
+  gsap.fromTo('.why-bg', { yPercent: -8, scale: 1.14 }, { yPercent: 8, scale: 1.14, ease: 'none', scrollTrigger: { trigger: '#why', start: 'top bottom', end: 'bottom top', scrub: true } });
+
+  // خط تقدّم خطوات التدريب بيتملي مع السكرول
+  gsap.fromTo('.flow', { '--p': 0 }, { '--p': 1, ease: 'none', scrollTrigger: { trigger: '.flow', start: 'top 92%', end: 'bottom 55%', scrub: true } });
+
+  // خطوط الباترون الدهبي بتترسم مع السكرول
+  $$('.seam').forEach((sv) => {
+    const m = $('.seam-m', sv), L = m.getTotalLength();
+    gsap.fromTo(m, { strokeDasharray: L, strokeDashoffset: L }, { strokeDashoffset: 0, ease: 'none',
+      scrollTrigger: { trigger: sv.parentElement, start: 'top 85%', end: 'center 35%', scrub: true } });
+  });
+
+  // ديكور الهوية (علامة اللوجو والمانيكان) بيطفو بسرعات مختلفة
+  gsap.fromTo('.d1', { yPercent: 30, rotate: 8 }, { yPercent: -70, rotate: -10, ease: 'none', scrollTrigger: { trigger: '#machines', start: 'top bottom', end: 'bottom top', scrub: true } });
+  gsap.fromTo('.d2', { yPercent: 60, rotate: -10 }, { yPercent: -90, rotate: 12, ease: 'none', scrollTrigger: { trigger: '#academy', start: 'top bottom', end: 'bottom top', scrub: true } });
+  gsap.fromTo('.d3', { yPercent: 30, rotate: 6 }, { yPercent: -45, rotate: -6, ease: 'none', scrollTrigger: { trigger: '#why', start: 'top bottom', end: 'bottom top', scrub: true } });
+
+  // الهيرو وانت خارج منه: الكلام يطلع لفوق ويبهت، والماكينة تقرّب
+  if (desk) {
+    gsap.fromTo('.hero-copy', { yPercent: 0, autoAlpha: 1 }, { yPercent: -16, autoAlpha: 0.15, ease: 'none', immediateRender: false, scrollTrigger: { trigger: hero, start: 'top top', end: 'bottom top', scrub: true } });
+    gsap.fromTo('.stage', { y: 0, scale: 1 }, { y: -70, scale: 1.06, ease: 'none', immediateRender: false, scrollTrigger: { trigger: hero, start: 'top top', end: 'bottom top', scrub: true } });
+  }
+
+  // شريط الكلمات الكبير بيميل مع سرعة السكرول
+  const skew = gsap.quickTo('.bigmq-track', 'skewX', { duration: 0.5, ease: 'power3' });
+  ScrollTrigger.create({ onUpdate: (s) => skew(gsap.utils.clamp(-8, 8, s.getVelocity() / -260)) });
+
+  // تواصل: اللوحة بتكبر لمكانها، والكلام بيطلع بالترتيب
+  gsap.fromTo('.panel', { scale: 0.92 }, { scale: 1, ease: 'none', scrollTrigger: { trigger: '.panel', start: 'top bottom', end: 'top 40%', scrub: 0.6 } });
+  gsap.fromTo('.panel-bg', { scale: 1.2 }, { scale: 1, ease: 'none', scrollTrigger: { trigger: '.panel', start: 'top bottom', end: 'bottom top', scrub: true } });
+  gsap.from('.panel-c > :not(h2):not(.tag), .panel-info li', { y: 30, autoAlpha: 0, duration: 0.8, stagger: 0.08, ease: 'power3.out', scrollTrigger: { trigger: '.panel', start: 'top 70%', toggleActions: TA } });
+  gsap.from('.ftr-in > *', { y: 30, autoAlpha: 0, duration: 0.8, stagger: 0.1, ease: 'power3.out', scrollTrigger: { trigger: '.ftr', start: 'top 92%', toggleActions: TA } });
+
+  // الأزرار الكبيرة بتنجذب للماوس شوية (ديسكتوب)
+  if (desk && fine) $$('.btn.lg, .hdr-cta').forEach((b) => {
+    const xT = gsap.quickTo(b, 'x', { duration: 0.5, ease: 'power3' }), yT = gsap.quickTo(b, 'y', { duration: 0.5, ease: 'power3' });
+    b.addEventListener('mousemove', (ev) => { const r = b.getBoundingClientRect(); xT((ev.clientX - r.left - r.width / 2) * 0.22); yT((ev.clientY - r.top - r.height / 2) * 0.3); });
+    b.addEventListener('mouseleave', () => { xT(0); yT(0); });
+  });
 
   addEventListener('load', () => ScrollTrigger.refresh());
 })();

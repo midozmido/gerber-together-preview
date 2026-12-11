@@ -31,34 +31,61 @@ a:hover .ar{translate:-5px 0}
 .btn.ghost:hover{background:rgba(255,255,255,.1);border-color:rgba(255,255,255,.6)}
 .wa-ic .b{fill:currentColor}.wa-ic .h{fill:var(--yellow)}
 
-/* ===== الهيدر ===== */
-.hdr{position:fixed;z-index:100;top:0;inset-inline:0;height:var(--hh);background:#fff;display:flex;align-items:center;transition:height .35s,box-shadow .35s}
-/* الارتفاع ثابت عشان الهيرو المثبّت تحته مايسيبش فراغ */
-.hdr.solid{box-shadow:0 12px 34px rgba(15,50,77,.12)}
-.hdr-in{width:min(1360px,100%);margin-inline:auto;padding-inline:var(--pad);display:flex;align-items:center;gap:32px}
-.brand{flex:none}
-.brand img{height:50px;width:auto;transition:height .35s}
-.nav{display:flex;gap:4px;margin-inline:auto}
-.nav a{padding:9px 18px;border-radius:999px;font-weight:500;font-size:16.5px;color:#3a5163;transition:background .25s,color .25s}
-.nav a:hover{background:#F3F0E8;color:var(--navy)}
-.nav a.on{background:#FBEBCD;color:var(--navy);font-weight:700}
-.hdr-end{display:flex;align-items:center;gap:22px;flex:none;margin-inline-start:auto}
-.hdr-tel{font-weight:700;font-size:16px;color:var(--navy);letter-spacing:.2px}
-.hdr-tel:hover{color:var(--gold)}
-.burger{display:none;width:46px;height:46px;border-radius:12px;border:1.5px solid var(--ll);position:relative}
-.burger i{position:absolute;left:12px;right:12px;height:2px;border-radius:2px;background:var(--navy);transition:transform .35s,top .35s}
-.burger i:first-child{top:17px}.burger i:last-child{top:25px}
-.menu-open .burger i:first-child{top:21px;transform:rotate(45deg)}
-.menu-open .burger i:last-child{top:21px;transform:rotate(-45deg)}
-.menu{position:fixed;z-index:90;inset:0;background:#fff;padding:calc(var(--hh) + 28px) 20px 28px;display:flex;flex-direction:column;justify-content:space-between;gap:28px;visibility:hidden;opacity:0;overflow:auto}
-.menu nav a{display:block;padding:16px 0;border-bottom:1px solid var(--ll);font-weight:800;font-size:27px;line-height:1.3;color:var(--navy)}
-.menu-foot{display:grid;gap:12px;text-align:center}
+/* ===== الهيدر =====
+   حالتين: شفاف فوق الهيرو الغامق (.top)، وزجاجي أبيض أول ما تنزل.
+   وبيستخبى وانت نازل ويرجع أول ما تطلع (.hide)، وخط دهبي تحته بيقيس السكرول */
+.hdr{position:fixed;z-index:100;top:0;inset-inline:0;height:var(--hh);display:flex;align-items:center;
+  background:rgba(255,255,255,.88);-webkit-backdrop-filter:saturate(1.6) blur(16px);backdrop-filter:saturate(1.6) blur(16px);
+  box-shadow:0 1px 0 rgba(15,50,77,.08),0 18px 40px -18px rgba(15,50,77,.18);
+  transition:background .45s,box-shadow .45s,transform .6s cubic-bezier(.2,.7,.2,1)}
+.hdr.top,.menu-open .hdr{background:transparent;box-shadow:none;-webkit-backdrop-filter:none;backdrop-filter:none}
+.hdr.hide{transform:translateY(-104%)}
+.hdr-in{width:min(1360px,100%);margin-inline:auto;padding-inline:var(--pad);display:flex;align-items:center;gap:28px}
+.brand{position:relative;flex:none;display:block}
+.brand img{height:50px;width:auto;transition:opacity .45s}
+.brand .lg-w{position:absolute;top:0;right:0;opacity:0}
+.top .brand .lg-n,.menu-open .brand .lg-n{opacity:0}
+.top .brand .lg-w,.menu-open .brand .lg-w{opacity:1}
+/* المنيو: كبسولة فيها مؤشر دهبي بيتزحلق للرابط النشط أو اللي عليه الماوس */
+.nav{position:relative;display:flex;gap:2px;margin-inline:auto;padding:5px;border-radius:999px;background:rgba(15,50,77,.045);border:1px solid rgba(15,50,77,.07);transition:background .45s,border-color .45s}
+.top .nav{background:rgba(255,255,255,.07);border-color:rgba(255,255,255,.14)}
+.nav a{position:relative;z-index:1;padding:8px 18px;border-radius:999px;font-weight:500;font-size:15.5px;line-height:1.6;color:#3a5163;transition:color .35s}
+.top .nav a{color:rgba(255,255,255,.8)}
+.nav a:hover,.top .nav a:hover{color:var(--navy)}
+.nav a.on,.top .nav a.on{color:var(--navy);font-weight:600}
+.nav-ind{position:absolute;z-index:0;top:5px;bottom:5px;left:0;width:0;border-radius:999px;background:var(--yellow);opacity:0;box-shadow:0 6px 18px rgba(226,156,41,.35);
+  transition:left .55s cubic-bezier(.2,.8,.2,1),width .55s cubic-bezier(.2,.8,.2,1),opacity .3s}
+.hdr-end{display:flex;align-items:center;gap:18px;flex:none;margin-inline-start:auto}
+.hdr-tel{display:flex;align-items:center;gap:10px;color:var(--navy);transition:color .3s}
+.hdr-tel-ic{display:grid;place-items:center;width:42px;height:42px;border-radius:50%;border:1px solid rgba(15,50,77,.14);transition:border-color .3s,background .3s}
+.hdr-tel-ic svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:1.6;stroke-linejoin:round}
+.hdr-tel-t{display:flex;flex-direction:column;line-height:1.35}
+.hdr-tel-t small{font-size:12px;color:#6b8090}
+.hdr-tel-t b{font-weight:700;font-size:15px;letter-spacing:.2px}
+.hdr-tel:hover .hdr-tel-ic{background:var(--yellow);border-color:var(--yellow);color:var(--navy)}
+.top .hdr-tel{color:#fff}.top .hdr-tel-ic{border-color:rgba(255,255,255,.22)}.top .hdr-tel-t small{color:var(--mute)}
+.hdr-cta{height:48px;padding:0 22px}
+.hdr-prog{position:absolute;left:0;right:0;bottom:0;height:2px;background:linear-gradient(270deg,var(--yellow),#F1C46A);transform:scaleX(0);transform-origin:right;pointer-events:none}
+.top .hdr-prog{opacity:0}
+.burger{display:none;width:48px;height:48px;border-radius:14px;border:1px solid rgba(15,50,77,.16);position:relative;transition:border-color .35s,background .35s}
+.burger i{position:absolute;left:13px;right:13px;height:2px;border-radius:2px;background:var(--navy);transition:transform .35s,top .35s,background .35s}
+.burger i:first-child{top:19px}.burger i:last-child{top:27px}
+.top .burger,.menu-open .burger{border-color:rgba(255,255,255,.28)}
+.top .burger i,.menu-open .burger i{background:#fff}
+.menu-open .burger i:first-child{top:23px;transform:rotate(45deg)}
+.menu-open .burger i:last-child{top:23px;transform:rotate(-45deg)}
+/* منيو الموبايل والتابلت: شاشة كحلي كاملة بباترن الهوية */
+.menu{position:fixed;z-index:90;inset:0;color:#fff;padding:calc(var(--hh) + 24px) var(--pad) 28px;display:flex;flex-direction:column;justify-content:space-between;gap:28px;visibility:hidden;opacity:0;overflow:auto;
+  background:url(../assets/brand/tile-w.svg) 0 0/200px 200px,radial-gradient(600px 420px at 80% 20%,#174469,transparent 70%),var(--night)}
+.menu nav a{display:flex;align-items:baseline;gap:16px;padding:16px 0;border-bottom:1px solid var(--ld);font-weight:700;font-size:clamp(26px,7vw,40px);line-height:1.5}
+.menu nav a i{font-style:normal;font-weight:600;font-size:14px;color:var(--yellow);min-width:26px}
+.menu-foot{display:grid;gap:18px}
 .menu-foot .btn{height:58px;font-size:17px}
-.menu-foot a:not(.btn){font-weight:700;color:var(--navy);font-size:16px}
+.menu-contact{display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px 20px;font-weight:600;font-size:15px;color:#c5d5e1}
 .menu-open{overflow:hidden}
 
 /* ===== الهيرو ===== */
-.hero{position:relative;margin-top:var(--hh);height:calc(100vh - var(--hh));height:calc(100svh - var(--hh));min-height:620px;overflow:hidden;color:#fff;
+.hero{position:relative;padding-top:var(--hh);height:100vh;height:100svh;min-height:780px;overflow:hidden;color:#fff;
   background:radial-gradient(900px 620px at 26% 46%,#174469 0%,rgba(23,68,105,0) 68%),linear-gradient(180deg,var(--deep),var(--night))}
 .hero-bg{position:absolute;inset:0;pointer-events:none}
 .hero-bg .grid{position:absolute;inset:-40px;background-image:linear-gradient(rgba(201,214,224,.09) 1px,transparent 1px),linear-gradient(90deg,rgba(201,214,224,.09) 1px,transparent 1px);background-size:60px 60px;
@@ -71,8 +98,8 @@ a:hover .ar{translate:-5px 0}
 .hero-copy{display:flex;flex-direction:column;align-items:flex-start;gap:clamp(14px,2.6vh,28px)}
 .chip{display:inline-flex;align-items:center;gap:10px;font-weight:500;font-size:15px;color:#d5e3ee;border:1px solid rgba(255,255,255,.2);border-radius:999px;padding:6px 16px 6px 18px;background:rgba(255,255,255,.04)}
 .chip::before{content:"";width:7px;height:7px;border-radius:50%;background:var(--yellow);box-shadow:0 0 0 4px rgba(226,156,41,.2)}
-h1{font-weight:900;font-size:clamp(38px,min(4.7vw,9.4vh),78px);line-height:1.16;letter-spacing:-.5px;white-space:nowrap}
-h1 .ln{display:block;overflow:hidden;padding:.08em 0 .2em;margin:-.08em 0 -.2em}
+h1{font-weight:900;font-size:clamp(38px,min(4.4vw,7.6vh),72px);line-height:1.22;white-space:nowrap}
+h1 .ln{display:block;overflow:hidden;padding:.16em .12em .34em;margin:-.16em -.12em -.34em}
 h1 .in{display:block}
 h1 .l2{color:var(--yellow)}
 .sub{font-size:clamp(16px,1.3vw,19px);line-height:1.9;color:#c5d5e1;max-width:520px}
@@ -119,7 +146,8 @@ h1 .l2{color:var(--yellow)}
 .bigmq{background:var(--bg);overflow:hidden;padding:clamp(22px,2.6vw,38px) 0 0}
 .bigmq-track{display:flex;width:max-content;font-weight:900;font-size:clamp(40px,6.4vw,96px);line-height:1.25;color:var(--navy)}
 .bigmq-track span{display:inline-flex;align-items:center;gap:.5em;padding-inline-start:.5em;white-space:nowrap}
-.bigmq-track span.o{color:transparent;-webkit-text-stroke:1.5px var(--navy)}
+/* الكلمات الفاتحة: لون خفيف بدل الحدود (الحدود بتبيّن تداخل الحروف في الخط ده) */
+.bigmq-track span.o{color:rgba(15,50,77,.16)}
 /* الفاصل = مانيكان اللوجو */
 .bigmq-track span::after{content:"";width:.26em;height:.5em;background:url(../assets/brand/form.svg) center/contain no-repeat;flex:none}
 
@@ -229,7 +257,7 @@ h2 em{font-style:normal;color:var(--gold)}
 .why-bg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:.55}
 .why::before{content:"";position:absolute;inset:0;z-index:1;background:linear-gradient(270deg,rgba(7,27,43,.94) 0%,rgba(7,27,43,.78) 50%,rgba(7,27,43,.52) 100%),linear-gradient(180deg,rgba(7,27,43,.2) 40%,rgba(7,27,43,.95) 100%)}
 .why .wrap{position:relative;z-index:2}
-.why h2{font-weight:900;font-size:clamp(34px,5vw,76px);line-height:1.16}
+.why h2{font-weight:900;font-size:clamp(34px,5vw,76px);line-height:1.34}
 .why .lead{margin-top:20px;color:#c5d5e1}
 .pts{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:clamp(18px,2.4vw,36px);margin-top:clamp(40px,4.4vw,64px)}
 .pts li{border-top:1px solid rgba(255,255,255,.24);padding-top:20px}
@@ -254,7 +282,7 @@ h2 em{font-style:normal;color:var(--gold)}
 .panel-bg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:30% 35%}
 .panel::before{content:"";position:absolute;inset:0;z-index:1;background:linear-gradient(270deg,rgba(7,27,43,.97) 0%,rgba(7,27,43,.9) 42%,rgba(7,27,43,.3) 100%)}
 .panel-c{position:relative;z-index:2;padding:clamp(30px,5vw,76px);max-width:740px;align-self:center}
-.panel h2{font-weight:900;font-size:clamp(36px,5.4vw,82px);line-height:1.14}
+.panel h2{font-weight:900;font-size:clamp(36px,5.4vw,82px);line-height:1.3}
 .panel-c p{margin-top:18px;font-size:clamp(16.5px,1.3vw,19px);line-height:1.9;color:#cbd9e4;max-width:560px}
 .panel-c .cta-row{margin-top:30px}
 .panel-info{position:relative;z-index:2;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));border-top:1px solid var(--ld);background:rgba(7,27,43,.55);-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px)}
@@ -276,18 +304,21 @@ h2 em{font-style:normal;color:var(--gold)}
 .totop{display:inline-flex;gap:8px;align-items:center;color:#c5d5e1}
 .totop i{font-style:normal;display:inline-grid;place-items:center;width:32px;height:32px;border-radius:50%;border:1px solid var(--ld);transition:translate .3s,background .3s}
 .totop:hover i{translate:0 -4px;background:rgba(255,255,255,.08)}
-.wa{position:fixed;z-index:80;left:24px;bottom:24px;display:flex;align-items:center;height:60px;border-radius:999px;background:#25D366;color:#fff;box-shadow:0 16px 34px rgba(37,211,102,.38);transition:translate .25s,box-shadow .25s}
-.wa:hover{translate:0 -3px;box-shadow:0 20px 40px rgba(37,211,102,.5)}
-.wa-i{position:relative;flex:none;width:60px;height:60px;display:grid;place-items:center}
-.wa-i::before,.wa-i::after{content:"";position:absolute;inset:0;border-radius:50%;border:2px solid #25D366;animation:waring 2.6s ease-out infinite;pointer-events:none}
-.wa-i::after{animation-delay:1.3s}
-@keyframes waring{0%{transform:scale(1);opacity:.7}100%{transform:scale(1.75);opacity:0}}
-/* الأيقونة ثابتة في الركن، والكلام بيفتح جنبها بمسافة مريحة من الناحيتين */
-.wa{direction:ltr}
-.wa-i{order:0}
-.wa-t{order:1;direction:rtl;max-width:0;overflow:hidden;white-space:nowrap;font-weight:700;font-size:15px;line-height:1;padding:0;transition:max-width .55s cubic-bezier(.2,.7,.2,1),padding .55s cubic-bezier(.2,.7,.2,1)}
-.wa:hover .wa-t,.wa.open .wa-t{max-width:240px;padding:0 26px 0 2px}
-.wa .wa-ic .h{fill:#25D366}
+/* زرار واتساب: توهّج ناعم على شكل الزرار نفسه (مش دواير فوق الكلام)، والكلام بمسافات مريحة ومن غير ما يتقص */
+.wa{position:fixed;z-index:80;left:24px;bottom:24px;display:flex;align-items:center;height:60px;border-radius:999px;color:#fff;direction:ltr;isolation:isolate;
+  background:linear-gradient(180deg,#2EE477,#1FBF5B);box-shadow:inset 0 1px 0 rgba(255,255,255,.35),0 14px 30px rgba(18,140,70,.35);
+  animation:waglow 2.8s ease-out infinite;transition:translate .3s}
+.wa:hover{translate:0 -3px}
+@keyframes waglow{
+  0%{box-shadow:inset 0 1px 0 rgba(255,255,255,.35),0 14px 30px rgba(18,140,70,.35),0 0 0 0 rgba(37,211,102,.45)}
+  70%{box-shadow:inset 0 1px 0 rgba(255,255,255,.35),0 14px 30px rgba(18,140,70,.35),0 0 0 14px rgba(37,211,102,0)}
+  100%{box-shadow:inset 0 1px 0 rgba(255,255,255,.35),0 14px 30px rgba(18,140,70,.35),0 0 0 0 rgba(37,211,102,0)}}
+.wa-i{order:0;flex:none;width:60px;height:60px;display:grid;place-items:center}
+.wa-i svg{filter:drop-shadow(0 1px 1px rgba(0,0,0,.15))}
+.wa-t{order:1;direction:rtl;max-width:0;overflow:hidden;white-space:nowrap;font-weight:700;font-size:15px;line-height:1.9;padding:0;opacity:0;
+  transition:max-width .6s cubic-bezier(.2,.7,.2,1),padding .6s cubic-bezier(.2,.7,.2,1),opacity .35s}
+.wa:hover .wa-t,.wa.open .wa-t{max-width:240px;padding:0 24px 0 4px;opacity:1}
+.wa .wa-ic .h{fill:#22C55E}
 
 /* ===== البريلودر والخروج ===== */
 html.is-loading,html.is-loading body{overflow:hidden}
@@ -324,6 +355,27 @@ html.is-loading,html.is-loading body{overflow:hidden}
   .flow{grid-template-columns:repeat(4,minmax(0,1fr))}
   .flow-cta{grid-column:1/-1}
 }
+
+/* ===== موشن جرافيك الهوية: علامة اللوجو والمانيكان بيطفوا، وخطوط باترون بتترسم مع السكرول ===== */
+.sec>.wrap{position:relative;z-index:1}
+.deco{position:absolute;z-index:0;pointer-events:none;height:auto;will-change:transform}
+.d1{width:clamp(220px,24vw,380px);left:-3%;top:9%;opacity:.07}
+.d2{width:clamp(70px,7vw,110px);left:6%;top:14%;opacity:.5}
+.d3{width:clamp(260px,30vw,480px);left:-4%;top:8%;opacity:.07;z-index:1}
+.seam{position:absolute;z-index:0;inset-inline:0;top:0;width:100%;height:clamp(160px,22vw,300px);pointer-events:none;overflow:visible}
+#academy .seam{top:auto;bottom:4%}
+.seam-d{stroke:var(--yellow);stroke-width:1.6;stroke-dasharray:9 8;opacity:.55}
+/* تقسيم العناوين لكلمات: من غير أي قص (مفيش overflow مخفي) */
+.w{display:inline-block}
+.wi{display:inline-block;will-change:transform}
+/* خطوط النقاط في "لماذا نحن" بتترسم */
+.pts li{border-top:0;position:relative}
+.pts li::before{content:"";position:absolute;inset-inline:0;top:0;height:1px;background:rgba(255,255,255,.24);transform:scaleX(var(--s,1));transform-origin:right}
+.pts li::after{content:"";position:absolute;inset-inline-start:0;top:-1px;height:3px;width:42px;background:var(--yellow);transform:scaleX(var(--s,1));transform-origin:right}
+/* خط تقدّم خطوات التدريب */
+.flow{position:relative}
+.flow::before{content:"";position:absolute;inset-inline:22px;bottom:0;height:3px;border-radius:3px;background:var(--yellow);transform:scaleX(var(--p,0));transform-origin:right;opacity:.9}
+.bigmq{padding-bottom:.15em}
 
 /* ===== قاعدة MK: أي موبايل أو تابلت (لحد 1024) = 20px يمين و20px شمال في الموقع كله ===== */
 @media (max-width:1024px){
@@ -373,6 +425,8 @@ html.is-loading,html.is-loading body{overflow:hidden}
 }
 @media (max-width:600px){
   :root{--pad:20px}
+  .d1,.d3{width:180px;opacity:.05}.d2{display:none}
+  .seam{height:120px}
   body{font-size:16.5px}
   .hero-in{padding-block:36px 28px;gap:28px}
   .chip{font-size:13px;padding:5px 13px}
@@ -412,11 +466,11 @@ html.is-loading,html.is-loading body{overflow:hidden}
   .panel-info li:first-child{border-top:0}
   .panel-info a,.panel-info b{font-size:17px}
   .ftr-bot{flex-direction:column;align-items:flex-start;gap:10px;padding-inline-end:var(--pad);padding-bottom:92px}
-  .wa{left:20px;bottom:20px;height:56px}
+  .wa{height:56px}
   .wa-i{width:56px;height:56px}
   .wa-t{font-size:14.5px}
 }
 
 /* وضع التصوير الثابت (?flat=1) */
-.flat .hero{height:820px;min-height:0}
+.flat .hero{height:900px;min-height:0}
 @media (max-width:1024px){.flat .hero{height:auto}}
