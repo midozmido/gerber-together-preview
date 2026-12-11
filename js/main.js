@@ -180,7 +180,6 @@
     .from('.hdr-in', { y: -30, autoAlpha: 0, duration: 0.9 }, 0)
     .from('.hero-bg .grid, .hero-bg .glow', { autoAlpha: 0, duration: 1.4, ease: 'none' }, 0)
     .from('.pc', { autoAlpha: 0, scale: 0.8, duration: 1.4, stagger: 0.2 }, 0.4)
-    .from('.chip', { autoAlpha: 0, y: 16, duration: 0.7 }, 0.3)
     .from('h1 .in', { yPercent: 120, duration: 1, stagger: 0.14 }, 0.4)
     .from('.sub', { autoAlpha: 0, y: 18, duration: 0.8 }, 0.9)
     .from('.cta-row .btn', { autoAlpha: 0, y: 18, duration: 0.6, stagger: 0.1 }, 1.1)
