@@ -180,6 +180,7 @@
     .from('.hero-bg .grid, .hero-bg .glow', { autoAlpha: 0, duration: 1.4, ease: 'none' }, 0)
     .from('.pc', { autoAlpha: 0, scale: 0.8, duration: 1.4, stagger: 0.2 }, 0.4)
     .from('h1 .in', { yPercent: 120, duration: 1, stagger: 0.14 }, 0.4)
+    .from('.tagline', { autoAlpha: 0, x: 30, duration: 0.8 }, 0.75)
     .from('.sub', { autoAlpha: 0, y: 18, duration: 0.8 }, 0.9)
     .from('.cta-row .btn', { autoAlpha: 0, y: 18, duration: 0.6, stagger: 0.1 }, 1.1)
     .from('.trust li', { autoAlpha: 0, y: 22, duration: 0.6, stagger: 0.07 }, 1.2)
@@ -307,14 +308,15 @@
   const qf = $('#qf');
   if (qf) {
     const WA = '201020007966';
-    const types = $$('input[name="type"]', qf), courseBox = $('.qf-course', qf), courseSel = $('select[name="course"]', qf);
-    const syncCourse = () => { courseBox.hidden = !types.some((c) => c.dataset.k === 'course' && c.checked); };
-    types.forEach((c) => c.addEventListener('change', () => { syncCourse(); $('.qf-types', qf).classList.remove('bad'); }));
+    const types = $$('input[name="type"]', qf), levelSel = $('select[name="level"]', qf);
+    types.forEach((c) => c.addEventListener('change', () => $('.qf-types', qf).classList.remove('bad')));
     $$('.qf-f input, .qf-f textarea', qf).forEach((f) => f.addEventListener('input', () => f.closest('.qf-f').classList.remove('bad')));
-    // زرار "احجز مكانك" في الكورس بيختار الكورس في الفورم وينزل لها
-    $$('[data-course]').forEach((b) => b.addEventListener('click', () => {
-      const c = types.find((x) => x.dataset.k === 'course'); c.checked = true; courseSel.value = b.dataset.course; syncCourse();
-      setTimeout(() => $('input[name="name"]', qf).focus({ preventScroll: true }), 900);
+    // أزرار "سجّل في هذا المسار" و"اطلب عرض سعر" بتختار الطلب في الفورم وتنزل لها
+    $$('[data-track]').forEach((b) => b.addEventListener('click', () => {
+      const k = b.dataset.track;
+      if (k !== 'level') { const c = types.find((x) => x.dataset.k === k); if (c) c.checked = true; }
+      $('.qf-types', qf).classList.remove('bad');
+      setTimeout(() => (k === 'level' ? levelSel : $('input[name="name"]', qf)).focus({ preventScroll: true }), 900);
     }));
     let lastUrl = '';
     qf.addEventListener('submit', (e) => {
@@ -328,13 +330,12 @@
       mark(qf.elements.name.closest('.qf-f'), v('name').length < 2);
       mark(qf.elements.phone.closest('.qf-f'), phone.replace('+', '').length < 8);
       if (!ok) { const first = $('.bad', qf); first && first.scrollIntoView({ behavior: 'smooth', block: 'center' }); return; }
-      const course = courseBox.hidden ? '' : courseSel.options[courseSel.selectedIndex].text;
-      const lines = ['طلب جديد من موقع Gerber Together', '', 'الاسم: ' + v('name')];
+      const lines = ['طلب جديد من موقع جربر توجيذر', '', 'الاسم: ' + v('name')];
       if (v('company')) lines.push('المصنع / الشركة: ' + v('company'));
       lines.push('الجوال: ' + v('phone'));
       if (v('city')) lines.push('المدينة: ' + v('city'));
-      lines.push('نوع الطلب: ' + picked.join('، '));
-      if (course && courseSel.value) lines.push('الكورس: ' + course);
+      lines.push('المسار / نوع الطلب: ' + picked.join('، '));
+      if (levelSel.value) lines.push('المستوى الحالي: ' + levelSel.value);
       lines.push('طريقة التواصل المفضلة: ' + qf.elements.pref.value);
       if (v('msg')) lines.push('', 'التفاصيل: ' + v('msg'));
       lastUrl = 'https://wa.me/' + WA + '?text=' + encodeURIComponent(lines.join('\n'));
@@ -342,7 +343,28 @@
       $('#qf-again').href = lastUrl;
       $('.qf-done', qf).hidden = false;
     });
-    $('#qf-new').addEventListener('click', () => { qf.reset(); syncCourse(); $('.qf-done', qf).hidden = true; });
+    $('#qf-new').addEventListener('click', () => { qf.reset(); $('.qf-done', qf).hidden = true; });
+  }
+
+
+  /* ================= المسارات: تابات بلوحة تفاصيل ================= */
+  const trk = $('#trk');
+  if (trk) {
+    const tbs = $$('.trk-tab', trk), pns = $$('.trk-panel', trk);
+    const show = (i, focus) => {
+      tbs.forEach((b, k) => { b.classList.toggle('on', k === i); b.setAttribute('aria-selected', k === i); b.tabIndex = k === i ? 0 : -1; });
+      pns.forEach((pn, k) => { pn.hidden = k !== i; pn.classList.toggle('on', k === i); });
+      if (focus) tbs[i].focus();
+      if (!still) gsap.fromTo(pns[i].children, { y: 24, autoAlpha: 0 }, { y: 0, autoAlpha: 1, duration: 0.6, stagger: 0.05, ease: 'power3.out', overwrite: true });
+      ScrollTrigger.refresh();
+    };
+    tbs.forEach((b, i) => {
+      b.addEventListener('click', () => show(i));
+      b.addEventListener('keydown', (ev) => {
+        const d = { ArrowDown: 1, ArrowUp: -1, ArrowLeft: 1, ArrowRight: -1 }[ev.key];
+        if (d) { ev.preventDefault(); show((i + d + tbs.length) % tbs.length, true); }
+      });
+    });
   }
 
   if (still) return;
@@ -419,8 +441,11 @@
   gsap.from('#counts', { y: 40, autoAlpha: 0, duration: 0.9, ease: 'power3.out', scrollTrigger: { trigger: '#counts', start: 'top 92%', toggleActions: TA } });
   gsap.fromTo('.why-bg', { yPercent: -8, scale: 1.14 }, { yPercent: 8, scale: 1.14, ease: 'none', scrollTrigger: { trigger: '#why', start: 'top bottom', end: 'bottom top', scrub: true } });
 
-  // خط تقدّم خطوات التدريب بيتملي مع السكرول
-  gsap.fromTo('.flow', { '--p': 0 }, { '--p': 1, ease: 'none', scrollTrigger: { trigger: '.flow', start: 'top 92%', end: 'bottom 55%', scrub: true } });
+  // آلية التأهيل: الخط المتقطع بيتمد بين الخطوات مع السكرول، والخطوات بتطلع ورا بعض
+  gsap.fromTo('.steps', { '--p': 0 }, { '--p': 1, ease: 'none', scrollTrigger: { trigger: '.steps', start: 'top 85%', end: 'bottom 55%', scrub: true } });
+  gsap.from('.step', { y: 60, autoAlpha: 0, duration: 0.9, stagger: 0.14, ease: 'power3.out', scrollTrigger: { trigger: '.steps', start: 'top 85%', toggleActions: TA } });
+  gsap.from('.step-ic', { scale: 0.4, rotate: -30, duration: 0.8, stagger: 0.14, ease: 'back.out(2)', scrollTrigger: { trigger: '.steps', start: 'top 85%', toggleActions: TA } });
+  gsap.fromTo('.b2b', { clipPath: 'inset(0 0 0 100% round 28px)' }, { clipPath: 'inset(0 0 0 0% round 28px)', ease: 'none', scrollTrigger: { trigger: '.b2b', start: 'top 95%', end: 'top 55%', scrub: 0.6 } });
 
   // خطوط الباترون الدهبي بتترسم مع السكرول
   $$('.seam').forEach((sv) => {
@@ -444,15 +469,13 @@
   const skew = gsap.quickTo('.bigmq-track', 'skewX', { duration: 0.5, ease: 'power3' });
   ScrollTrigger.create({ onUpdate: (s) => skew(gsap.utils.clamp(-8, 8, s.getVelocity() / -260)) });
 
-  // تواصل: اللوحة بتكبر لمكانها، والكلام بيطلع بالترتيب
   // تواصل: الصورة في الخلفية بتتحرك أبطأ، والفورم بتطلع لفوق
   gsap.fromTo('.cx-bg img', { yPercent: -6, scale: 1.12 }, { yPercent: 6, scale: 1.12, ease: 'none', scrollTrigger: { trigger: '#contact', start: 'top bottom', end: 'bottom top', scrub: true } });
   gsap.from('.qf-chip', { y: 18, autoAlpha: 0, duration: 0.6, stagger: 0.05, ease: 'power3.out', scrollTrigger: { trigger: '.qf', start: 'top 75%', toggleActions: TA } });
 
-  // الكورسات: الكروت بتطلع ورا بعض، وأرقام المنهج بتظهر بالترتيب
-  gsap.from('.crs-card', { y: 70, autoAlpha: 0, rotate: 1.5, duration: 1, stagger: 0.12, ease: 'power3.out', scrollTrigger: { trigger: '.crs', start: 'top 85%', toggleActions: TA } });
-  $$('.crs-card').forEach((c) => gsap.from($$('.crs-syl li', c), { x: 24, autoAlpha: 0, duration: 0.5, stagger: 0.06, ease: 'power2.out', scrollTrigger: { trigger: c, start: 'top 70%', toggleActions: TA } }));
-  gsap.from('.crs-head > *', { y: 30, autoAlpha: 0, duration: 0.8, stagger: 0.1, ease: 'power3.out', scrollTrigger: { trigger: '.crs-head', start: 'top 88%', toggleActions: TA } });
+  // المسارات: التابات بتطلع ورا بعض، واللوحة بتتفتح
+  gsap.from('.trk-tab', { x: 40, autoAlpha: 0, duration: 0.7, stagger: 0.08, ease: 'power3.out', scrollTrigger: { trigger: '#trk', start: 'top 80%', toggleActions: TA } });
+  gsap.fromTo('.trk-panels', { clipPath: 'inset(8% 6% 8% 6% round 30px)', autoAlpha: 0 }, { clipPath: 'inset(-20% -20% -20% -20% round 30px)', autoAlpha: 1, duration: 1.1, ease: 'power3.out', scrollTrigger: { trigger: '#trk', start: 'top 80%', toggleActions: TA } });
 
   // قطع الباترون بتطفو وتلف مع السكرول، والمازورة بتتسحب
   $$('.pp').forEach((el, i) => gsap.fromTo(el, { yPercent: 40 + (i % 3) * 20, rotate: (i % 2 ? -1 : 1) * (10 + i * 3) },
