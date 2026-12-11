@@ -35,7 +35,7 @@
   };
   burger.addEventListener('click', () => setMenu(!root.classList.contains('menu-open')));
   addEventListener('keydown', (e) => e.key === 'Escape' && setMenu(false));
-  matchMedia('(min-width: 901px)').addEventListener('change', (e) => e.matches && setMenu(false));
+  matchMedia('(min-width: 1025px)').addEventListener('change', (e) => e.matches && setMenu(false));
 
   $$('a[href^="#"]').forEach((a) => a.addEventListener('click', (e) => {
     const id = a.getAttribute('href');
@@ -63,7 +63,7 @@
   /* ================= الخدمات: قائمة تفاعلية ================= */
   const svc = $('#svc'), items = $$('.svc-item'), simgs = $$('.svc-stage img'), scount = $('.svc-count b');
   let cur = 0, timer = null;
-  const wide = matchMedia('(min-width: 901px)');
+  const wide = matchMedia('(min-width: 1025px)');
   const setSvc = (i) => {
     cur = (i + items.length) % items.length;
     items.forEach((it, k) => it.classList.toggle('on', k === cur));
@@ -200,7 +200,7 @@
 
   // عمق: الطبقات بتتحرك مع الماوس على الديسكتوب
   const mm = gsap.matchMedia();
-  mm.add('(min-width: 901px) and (pointer: fine)', () => {
+  mm.add('(min-width: 1025px) and (pointer: fine)', () => {
     if (still) return;
     const layers = $$('[data-depth]', hero).map((el) => ({
       d: +el.dataset.depth,

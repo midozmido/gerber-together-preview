@@ -42,7 +42,7 @@ a:hover .ar{translate:-5px 0}
 .nav a{padding:9px 18px;border-radius:999px;font-weight:500;font-size:16.5px;color:#3a5163;transition:background .25s,color .25s}
 .nav a:hover{background:#F3F0E8;color:var(--navy)}
 .nav a.on{background:#FBEBCD;color:var(--navy);font-weight:700}
-.hdr-end{display:flex;align-items:center;gap:22px;flex:none}
+.hdr-end{display:flex;align-items:center;gap:22px;flex:none;margin-inline-start:auto}
 .hdr-tel{font-weight:700;font-size:16px;color:var(--navy);letter-spacing:.2px}
 .hdr-tel:hover{color:var(--gold)}
 .burger{display:none;width:46px;height:46px;border-radius:12px;border:1.5px solid var(--ll);position:relative}
@@ -282,8 +282,11 @@ h2 em{font-style:normal;color:var(--gold)}
 .wa-i::before,.wa-i::after{content:"";position:absolute;inset:0;border-radius:50%;border:2px solid #25D366;animation:waring 2.6s ease-out infinite;pointer-events:none}
 .wa-i::after{animation-delay:1.3s}
 @keyframes waring{0%{transform:scale(1);opacity:.7}100%{transform:scale(1.75);opacity:0}}
-.wa-t{max-width:0;overflow:hidden;white-space:nowrap;font-weight:700;font-size:15.5px;padding-inline-end:0;transition:max-width .55s cubic-bezier(.2,.7,.2,1),padding .55s cubic-bezier(.2,.7,.2,1)}
-.wa:hover .wa-t,.wa.open .wa-t{max-width:220px;padding-inline-end:24px}
+/* الأيقونة ثابتة في الركن، والكلام بيفتح جنبها بمسافة مريحة من الناحيتين */
+.wa{direction:ltr}
+.wa-i{order:0}
+.wa-t{order:1;direction:rtl;max-width:0;overflow:hidden;white-space:nowrap;font-weight:700;font-size:15px;line-height:1;padding:0;transition:max-width .55s cubic-bezier(.2,.7,.2,1),padding .55s cubic-bezier(.2,.7,.2,1)}
+.wa:hover .wa-t,.wa.open .wa-t{max-width:240px;padding:0 26px 0 2px}
 .wa .wa-ic .h{fill:#25D366}
 
 /* ===== البريلودر والخروج ===== */
@@ -322,9 +325,21 @@ html.is-loading,html.is-loading body{overflow:hidden}
   .flow-cta{grid-column:1/-1}
 }
 
+/* ===== قاعدة MK: أي موبايل أو تابلت (لحد 1024) = 20px يمين و20px شمال في الموقع كله ===== */
+@media (max-width:1024px){
+  :root{--pad:20px}
+  /* الشرايط اللي بتتحرك كمان جوه الـ20px، مش لازقة في حرف الشاشة */
+  .bigmq,.strip .mq{margin-inline:var(--pad)}
+  .strip .mq{border-radius:22px}
+  .wa{left:20px;bottom:20px}
+  .ftr-bot{padding-inline-end:calc(var(--pad) + 72px)}
+  /* الصورة بتكبر 4% في آخر الحركة، فنسيب لها مكانها جوه الـ20px */
+  .fig{width:min(96%,560px)}
+}
+
 /* ===== تابلت وموبايل: كله تحت بعضه ===== */
-@media (max-width:900px){
-  :root{--pad:28px;--hh:70px}
+@media (max-width:1024px){
+  :root{--hh:70px}
   .nav,.hdr .btn{display:none}
   .burger{display:block}
   .brand img{height:42px}
@@ -332,7 +347,7 @@ html.is-loading,html.is-loading body{overflow:hidden}
   .hero-in{height:auto;grid-template-columns:1fr;gap:34px;padding-block:44px 34px}
   h1{font-size:clamp(34px,9.4vw,64px);white-space:normal}
   .hero-copy{gap:20px}
-  .fig{width:min(100%,560px)}
+  .fig{width:min(96%,560px)}
   .pc2{display:none}
   .trust{position:relative;height:auto;grid-template-columns:1fr 1fr;padding-block:6px}
   .trust li{padding:14px 0;border:0;border-bottom:1px solid var(--ld)}
@@ -404,4 +419,4 @@ html.is-loading,html.is-loading body{overflow:hidden}
 
 /* وضع التصوير الثابت (?flat=1) */
 .flat .hero{height:820px;min-height:0}
-@media (max-width:900px){.flat .hero{height:auto}}
+@media (max-width:1024px){.flat .hero{height:auto}}
