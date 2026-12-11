@@ -104,7 +104,6 @@
   // التبديل التلقائي بيشتغل بس والقسم ظاهر
   ScrollTrigger.create({ trigger: svc, start: 'top 80%', end: 'bottom 20%', onToggle: (self) => (self.isActive ? play() : stop()) });
   wide.addEventListener('change', () => (wide.matches ? play() : stop()));
-  $$('.courses details').forEach((d) => d.addEventListener('toggle', softRefresh));
 
   /* ================= الشرايط المتحركة (RTL: الزيادة ناحية الشمال) ================= */
   const loops = [];
@@ -303,6 +302,49 @@
   else runPre([document.fonts ? document.fonts.ready : 0, ...imgs, new Promise((r) => (document.readyState === 'complete' ? r() : addEventListener('load', r, { once: true })))]).then(start);
   addEventListener('resize', renderPen);
 
+
+  /* ================= فورم طلب عرض السعر: بتجهّز رسالة واتساب مرتبة ================= */
+  const qf = $('#qf');
+  if (qf) {
+    const WA = '201020007966';
+    const types = $$('input[name="type"]', qf), courseBox = $('.qf-course', qf), courseSel = $('select[name="course"]', qf);
+    const syncCourse = () => { courseBox.hidden = !types.some((c) => c.dataset.k === 'course' && c.checked); };
+    types.forEach((c) => c.addEventListener('change', () => { syncCourse(); $('.qf-types', qf).classList.remove('bad'); }));
+    $$('.qf-f input, .qf-f textarea', qf).forEach((f) => f.addEventListener('input', () => f.closest('.qf-f').classList.remove('bad')));
+    // زرار "احجز مكانك" في الكورس بيختار الكورس في الفورم وينزل لها
+    $$('[data-course]').forEach((b) => b.addEventListener('click', () => {
+      const c = types.find((x) => x.dataset.k === 'course'); c.checked = true; courseSel.value = b.dataset.course; syncCourse();
+      setTimeout(() => $('input[name="name"]', qf).focus({ preventScroll: true }), 900);
+    }));
+    let lastUrl = '';
+    qf.addEventListener('submit', (e) => {
+      e.preventDefault();
+      const v = (n) => (qf.elements[n].value || '').trim();
+      const picked = types.filter((c) => c.checked).map((c) => c.value);
+      const phone = v('phone').replace(/[^\d+]/g, '');
+      let ok = true;
+      const mark = (el, bad) => { el.classList.toggle('bad', bad); if (bad) ok = false; };
+      mark($('.qf-types', qf), !picked.length);
+      mark(qf.elements.name.closest('.qf-f'), v('name').length < 2);
+      mark(qf.elements.phone.closest('.qf-f'), phone.replace('+', '').length < 8);
+      if (!ok) { const first = $('.bad', qf); first && first.scrollIntoView({ behavior: 'smooth', block: 'center' }); return; }
+      const course = courseBox.hidden ? '' : courseSel.options[courseSel.selectedIndex].text;
+      const lines = ['طلب جديد من موقع Gerber Together', '', 'الاسم: ' + v('name')];
+      if (v('company')) lines.push('المصنع / الشركة: ' + v('company'));
+      lines.push('الجوال: ' + v('phone'));
+      if (v('city')) lines.push('المدينة: ' + v('city'));
+      lines.push('نوع الطلب: ' + picked.join('، '));
+      if (course && courseSel.value) lines.push('الكورس: ' + course);
+      lines.push('طريقة التواصل المفضلة: ' + qf.elements.pref.value);
+      if (v('msg')) lines.push('', 'التفاصيل: ' + v('msg'));
+      lastUrl = 'https://wa.me/' + WA + '?text=' + encodeURIComponent(lines.join('\n'));
+      window.open(lastUrl, '_blank', 'noopener');
+      $('#qf-again').href = lastUrl;
+      $('.qf-done', qf).hidden = false;
+    });
+    $('#qf-new').addEventListener('click', () => { qf.reset(); syncCourse(); $('.qf-done', qf).hidden = true; });
+  }
+
   if (still) return;
 
   /* ================= موشن السكرول: بيشتغل وانت نازل، ويرجع بالعكس وانت طالع ================= */
@@ -327,7 +369,7 @@
     walk(el);
     return $$('.wi', el);
   };
-  $$('.rh, .panel h2').forEach((el) => {
+  $$('.rh').forEach((el) => {
     gsap.from(splitWords(el), { yPercent: 80, autoAlpha: 0, rotate: -5, filter: 'blur(8px)', duration: 0.95, stagger: 0.06, ease: 'power3.out',
       scrollTrigger: { trigger: el, start: 'top 88%', toggleActions: TA } });
   });
@@ -403,9 +445,19 @@
   ScrollTrigger.create({ onUpdate: (s) => skew(gsap.utils.clamp(-8, 8, s.getVelocity() / -260)) });
 
   // تواصل: اللوحة بتكبر لمكانها، والكلام بيطلع بالترتيب
-  gsap.fromTo('.panel', { scale: 0.92 }, { scale: 1, ease: 'none', scrollTrigger: { trigger: '.panel', start: 'top bottom', end: 'top 40%', scrub: 0.6 } });
-  gsap.fromTo('.panel-bg', { scale: 1.2 }, { scale: 1, ease: 'none', scrollTrigger: { trigger: '.panel', start: 'top bottom', end: 'bottom top', scrub: true } });
-  gsap.from('.panel-c > :not(h2):not(.tag), .panel-info li', { y: 30, autoAlpha: 0, duration: 0.8, stagger: 0.08, ease: 'power3.out', scrollTrigger: { trigger: '.panel', start: 'top 70%', toggleActions: TA } });
+  // تواصل: الصورة في الخلفية بتتحرك أبطأ، والفورم بتطلع لفوق
+  gsap.fromTo('.cx-bg img', { yPercent: -6, scale: 1.12 }, { yPercent: 6, scale: 1.12, ease: 'none', scrollTrigger: { trigger: '#contact', start: 'top bottom', end: 'bottom top', scrub: true } });
+  gsap.from('.qf-chip', { y: 18, autoAlpha: 0, duration: 0.6, stagger: 0.05, ease: 'power3.out', scrollTrigger: { trigger: '.qf', start: 'top 75%', toggleActions: TA } });
+
+  // الكورسات: الكروت بتطلع ورا بعض، وأرقام المنهج بتظهر بالترتيب
+  gsap.from('.crs-card', { y: 70, autoAlpha: 0, rotate: 1.5, duration: 1, stagger: 0.12, ease: 'power3.out', scrollTrigger: { trigger: '.crs', start: 'top 85%', toggleActions: TA } });
+  $$('.crs-card').forEach((c) => gsap.from($$('.crs-syl li', c), { x: 24, autoAlpha: 0, duration: 0.5, stagger: 0.06, ease: 'power2.out', scrollTrigger: { trigger: c, start: 'top 70%', toggleActions: TA } }));
+  gsap.from('.crs-head > *', { y: 30, autoAlpha: 0, duration: 0.8, stagger: 0.1, ease: 'power3.out', scrollTrigger: { trigger: '.crs-head', start: 'top 88%', toggleActions: TA } });
+
+  // قطع الباترون بتطفو وتلف مع السكرول، والمازورة بتتسحب
+  $$('.pp').forEach((el, i) => gsap.fromTo(el, { yPercent: 40 + (i % 3) * 20, rotate: (i % 2 ? -1 : 1) * (10 + i * 3) },
+    { yPercent: -60 - (i % 2) * 30, rotate: (i % 2 ? 1 : -1) * (14 + i * 2), ease: 'none', scrollTrigger: { trigger: el.parentElement, start: 'top bottom', end: 'bottom top', scrub: true } }));
+  gsap.fromTo('.tape img', { x: 0 }, { x: () => innerWidth * 0.35, ease: 'none', scrollTrigger: { trigger: '#pattern', start: 'top bottom', end: 'bottom top', scrub: true, invalidateOnRefresh: true } });
   gsap.from('.ftr-in > *', { y: 30, autoAlpha: 0, duration: 0.8, stagger: 0.1, ease: 'power3.out', scrollTrigger: { trigger: '.ftr', start: 'top 92%', toggleActions: TA } });
 
   // الأزرار الكبيرة بتنجذب للماوس شوية (ديسكتوب)

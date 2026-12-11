@@ -17,9 +17,15 @@
 <meta property="og:image" content="https://midozmido.github.io/gerber-together-preview/assets/brand/og.jpg">
 <meta property="og:type" content="website">
 <link rel="preload" as="image" href="assets/plotter-sketch-light.webp">
-<link rel="stylesheet" href="css/main.css?v=20261211d">
+<link rel="stylesheet" href="css/main.css?v=20261211e">
 </head>
 <body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="pp-bodice" viewBox="0 0 220 280"><path class="pp-o" d="M48 18C70 30 96 30 112 18L124 40C150 54 178 52 196 44L204 132C186 158 192 214 198 262H26C34 210 38 160 20 126Z"/><path class="pp-s" d="M58 34C76 44 96 44 108 36L116 52C142 66 168 66 184 60L190 130C174 156 178 208 184 248H40C46 204 50 160 36 128Z"/><path class="pp-g" d="M110 92V220M102 106 110 92 118 106M102 206 110 220 118 206"/><path class="pp-o" d="M80 262 92 192 104 262"/><path class="pp-n" d="M20 126 30 122M204 132 194 130M112 18 104 26"/></symbol>
+  <symbol id="pp-sleeve" viewBox="0 0 240 260"><path class="pp-o" d="M20 90C60 10 180 10 220 90L196 250H44Z"/><path class="pp-s" d="M36 96C72 30 168 30 204 96L184 236H56Z"/><path class="pp-g" d="M120 64V220M112 78 120 64 128 78M112 206 120 220 128 206"/><path class="pp-n" d="M68 46 74 54M172 46 166 54M120 22V32"/></symbol>
+  <symbol id="pp-skirt" viewBox="0 0 240 280"><path class="pp-o" d="M70 16H170L226 262Q120 278 14 262Z"/><path class="pp-s" d="M80 30H160L208 250Q120 262 32 250Z"/><path class="pp-g" d="M120 90V230M112 104 120 90 128 104M112 216 120 230 128 216"/><path class="pp-o" d="M98 16 104 66 110 16M130 16 136 66 142 16"/><path class="pp-n" d="M48 140 56 138M192 140 184 138"/></symbol>
+  <symbol id="pp-collar" viewBox="0 0 260 120"><path class="pp-o" d="M10 34Q130-8 250 34L238 76Q130 42 22 76Z"/><path class="pp-s" d="M26 40Q130 8 234 40L226 64Q130 34 34 64Z"/><path class="pp-n" d="M130 13V24"/></symbol>
+</svg>
 
 <!-- ===== البريلودر ===== -->
 <div id="pre" aria-hidden="true">
@@ -154,7 +160,8 @@
 </div></div>
 
 <!-- ===== الماكينات ===== -->
-<section class="sec light" id="machines">
+<section class="sec light mat" id="machines">
+  <svg class="pp p1" aria-hidden="true"><use href="#pp-sleeve"/></svg><svg class="pp p2" aria-hidden="true"><use href="#pp-collar"/></svg>
   <svg class="seam" viewBox="0 0 1440 300" preserveAspectRatio="none" aria-hidden="true"><defs><mask id="sm1" maskUnits="userSpaceOnUse" x="-50" y="-50" width="1540" height="400"><path class="seam-m" d="M-20 230 C 260 60, 560 300, 860 150 S 1280 30, 1460 110" fill="none" stroke="#fff" stroke-width="8"/></mask></defs><path class="seam-d" d="M-20 230 C 260 60, 560 300, 860 150 S 1280 30, 1460 110" fill="none" mask="url(#sm1)" vector-effect="non-scaling-stroke"/></svg>
   <img class="deco d1" src="assets/brand/mark-outline.svg" alt="" aria-hidden="true" width="1166" height="935">
   <div class="wrap">
@@ -258,7 +265,9 @@
 </section>
 
 <!-- ===== خدمة الباترون والتدريج (من الموقع الأصلي): وهنا أرقام 48 ساعة و7% ===== -->
-<section class="sec light pat" id="pattern">
+<section class="sec light pat mat" id="pattern">
+  <div class="tape" aria-hidden="true"><img src="assets/brand/tape.svg" alt="" width="2400" height="64"></div>
+  <svg class="pp p3" aria-hidden="true"><use href="#pp-bodice"/></svg><svg class="pp p4" aria-hidden="true"><use href="#pp-skirt"/></svg>
   <div class="wrap pat-in">
     <div class="pat-copy">
       <span class="tag">خدمة · الباترون والتدريج</span>
@@ -282,7 +291,8 @@
 </section>
 
 <!-- ===== الأكاديمية ===== -->
-<section class="sec light" id="academy">
+<section class="sec light mat" id="academy">
+  <svg class="pp p5" aria-hidden="true"><use href="#pp-skirt"/></svg><svg class="pp p6" aria-hidden="true"><use href="#pp-bodice"/></svg>
   <svg class="seam" viewBox="0 0 1440 300" preserveAspectRatio="none" aria-hidden="true"><defs><mask id="sm2" maskUnits="userSpaceOnUse" x="-50" y="-50" width="1540" height="400"><path class="seam-m" d="M-20 80 C 320 260, 640 20, 940 170 S 1300 280, 1460 190" fill="none" stroke="#fff" stroke-width="8"/></mask></defs><path class="seam-d" d="M-20 80 C 320 260, 640 20, 940 170 S 1300 280, 1460 190" fill="none" mask="url(#sm2)" vector-effect="non-scaling-stroke"/></svg>
   <img class="deco d2" src="assets/brand/form.svg" alt="" aria-hidden="true" width="200" height="380">
   <div class="wrap acad">
@@ -303,35 +313,42 @@
         <li><b>100%</b><span>جلسات عملية</span></li>
       </ul>
 
-      <div class="courses" data-rs>
-        <details name="course" open>
-          <summary><span class="c-t">تصميم وتدريج الباترون بالـ CAD</span><span class="c-m">6 أسابيع · 24 ساعة</span><i></i></summary>
-          <div class="c-body">
-            <ul class="c-chips"><li>حضوري</li><li>8 مقاعد كحد أقصى</li><li>شهادة معتمدة</li><li>من المبتدئ للمحترف</li></ul>
-            <ul class="c-list"><li>رسم البلوكات والأساسيات من مقاسات الجسم</li><li>رقمنة الباترون الورقي وضبط المنحنيات</li><li>تدريج كل المقاسات بقواعد صحيحة</li><li>ترتيب الماركر لأقل استهلاك للقماش</li><li>تصدير DXF/AAMA والطباعة على الماكينة فعلياً</li></ul>
-            <a class="btn n" href="https://wa.me/201020007966?text=أرغب%20في%20تفاصيل%20كورس%20تصميم%20الباترون%20CAD" target="_blank" rel="noopener">احجز مكانك</a><span class="c-note">التسجيل مفتوح · السعر عند الطلب</span>
-          </div>
-        </details>
-        <details name="course">
-          <summary><span class="c-t">تخطيط الإنتاج وتوازن الخطوط</span><span class="c-m">4 أسابيع · 16 ساعة</span><i></i></summary>
-          <div class="c-body">
-            <ul class="c-chips"><li>نهاية الأسبوع · جلستان</li><li>12 مقعداً كحد أقصى</li><li>شهادة معتمدة</li><li>للمشرفين والمديرين</li></ul>
-            <ul class="c-list"><li>حساب الدقيقة المعيارية (SMV) والطاقة الإنتاجية الواقعية</li><li>موازنة خط الحياكة والقضاء على الاختناقات</li><li>جدولة الطلبات وخطط القص واستهلاك القماش</li><li>لوحات المتابعة اليومية: الكفاءة والعمل الجاري والعيوب</li><li>بناء ملفات إكسل تحليلية تستخدمها فعلياً</li></ul>
-            <a class="btn n" href="https://wa.me/201020007966?text=أرغب%20في%20تفاصيل%20كورس%20تخطيط%20الإنتاج" target="_blank" rel="noopener">احجز مكانك</a><span class="c-note">التسجيل مفتوح · السعر عند الطلب</span>
-          </div>
-        </details>
-        <details name="course">
-          <summary><span class="c-t">تشغيل وصيانة البلوتر</span><span class="c-m y">مجاناً مع كل ماكينة</span><i></i></summary>
-          <div class="c-body">
-            <ul class="c-chips"><li>يومان</li><li>في مقر مصنعك</li><li>مشمول في الضمان</li><li>دعم هاتفي مدى الحياة</li></ul>
-            <ul class="c-list"><li>تحميل الورق وضبط الشد وتفادي الميلان</li><li>العناية برأس الطباعة والحبر وتنظيف النوزلات</li><li>المعايرة لتخرج القطع بالمقاس الصحيح</li><li>إرسال الملفات من برنامج CAD دون أخطاء</li><li>حل المشاكل البسيطة بنفسك قبل الاتصال بنا</li></ul>
-            <a class="btn n" href="https://wa.me/201020007966?text=أرغب%20في%20تفاصيل%20تدريب%20المشغلين" target="_blank" rel="noopener">اسأل عنه</a><span class="c-note">يُحدَّد مع التركيب · بدون تكلفة إضافية</span>
-          </div>
-        </details>
-      </div>
     </div>
   </div>
   <div class="wrap">
+    <div class="crs-head">
+      <div>
+        <span class="crs-kicker">3 كورسات · التسجيل مفتوح</span>
+        <h3 class="crs-title">تعلّم البرامج التي توظّف عليها المصانع.</h3>
+      </div>
+      <p>كل كورس عملي بالكامل، في مجموعات صغيرة، ومع مدربين ما زالوا في خطوط الإنتاج. تتخرّج ومعك أعمال باترون حقيقية — وشهادة.</p>
+    </div>
+    <div class="crs">
+        <article class="crs-card">
+          <div class="crs-top"><span class="crs-n">01</span><span class="crs-badge">من المبتدئ للمحترف</span></div>
+          <h3>تصميم وتدريج الباترون بالـ CAD</h3>
+          <p class="crs-desc">من الباترون الورقي إلى مجموعة مقاسات رقمية كاملة، مرتّبة وجاهزة للطباعة.</p>
+          <ul class="crs-meta"><li><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg><b>6 أسابيع</b><span>24 ساعة</span></li><li><svg viewBox="0 0 24 24"><path d="M9 11a4 4 0 1 0 0-8 4 4 0 0 0 0 8Z"/><path d="M2 21c0-3.900 3.100-7 7-7s7 3.100 7 7"/><path d="M16 3.500a4 4 0 0 1 0 7.500M18 14.500c2.400.800 4 3.200 4 6.500"/></svg><b>8 مقاعد</b><span>كحد أقصى</span></li><li><svg viewBox="0 0 24 24"><path d="M12 21s-7-6.200-7-11a7 7 0 0 1 14 0c0 4.800-7 11-7 11Z"/><circle cx="12" cy="10" r="2.500"/></svg><b>حضوري</b><span>في المعمل</span></li><li><svg viewBox="0 0 24 24"><circle cx="12" cy="9" r="6"/><path d="M8.500 14 7 22l5-3 5 3-1.500-8"/></svg><b>شهادة</b><span>معتمدة</span></li></ul>
+          <div class="crs-syl"><span class="crs-syl-t">ماذا ستتعلّم</span><ol><li>رسم البلوكات والأساسيات من مقاسات الجسم</li><li>رقمنة الباترون الورقي وضبط المنحنيات</li><li>تدريج كل المقاسات بقواعد تدريج صحيحة</li><li>ترتيب الماركر لأقل استهلاك للقماش</li><li>تصدير ملفات DXF/AAMA والطباعة على الماكينة فعلياً</li></ol></div>
+          <div class="crs-foot"><span class="crs-note">التسجيل مفتوح · السعر عند الطلب</span><a class="btn n" href="#contact" data-course="cad">احجز مكانك <i class="ar">←</i></a></div>
+        </article>
+        <article class="crs-card">
+          <div class="crs-top"><span class="crs-n">02</span><span class="crs-badge">للمشرفين والمديرين</span></div>
+          <h3>تخطيط الإنتاج وتوازن الخطوط</h3>
+          <p class="crs-desc">الجانب الرقمي من المصنع: الطاقة الإنتاجية، وزمن الدورة، والعمل الجاري، والتسليم في موعده.</p>
+          <ul class="crs-meta"><li><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg><b>4 أسابيع</b><span>16 ساعة</span></li><li><svg viewBox="0 0 24 24"><path d="M9 11a4 4 0 1 0 0-8 4 4 0 0 0 0 8Z"/><path d="M2 21c0-3.900 3.100-7 7-7s7 3.100 7 7"/><path d="M16 3.500a4 4 0 0 1 0 7.500M18 14.500c2.400.800 4 3.200 4 6.500"/></svg><b>12 مقعداً</b><span>كحد أقصى</span></li><li><svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/></svg><b>نهاية الأسبوع</b><span>جلستان</span></li><li><svg viewBox="0 0 24 24"><circle cx="12" cy="9" r="6"/><path d="M8.500 14 7 22l5-3 5 3-1.500-8"/></svg><b>شهادة</b><span>معتمدة</span></li></ul>
+          <div class="crs-syl"><span class="crs-syl-t">ماذا ستتعلّم</span><ol><li>حساب الدقيقة المعيارية (SMV) والطاقة الإنتاجية الواقعية</li><li>موازنة خط الحياكة والقضاء على الاختناقات</li><li>جدولة الطلبات، وخطط القص، واستهلاك القماش</li><li>لوحات المتابعة اليومية: الكفاءة، والعمل الجاري، والعيوب</li><li>بناء ملفات إكسل تحليلية ستستخدمها فعلياً</li></ol></div>
+          <div class="crs-foot"><span class="crs-note">التسجيل مفتوح · السعر عند الطلب</span><a class="btn n" href="#contact" data-course="plan">احجز مكانك <i class="ar">←</i></a></div>
+        </article>
+        <article class="crs-card feat">
+          <div class="crs-top"><span class="crs-n">03</span><span class="crs-badge">مجاناً مع كل ماكينة</span></div>
+          <h3>تشغيل وصيانة البلوتر</h3>
+          <p class="crs-desc">حافظ على الماكينة تعمل: عناية يومية، وحلول سريعة، وطباعة نظيفة في كل مرة.</p>
+          <ul class="crs-meta"><li><svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/></svg><b>يومان</b><span>في مقر مصنعك</span></li><li><svg viewBox="0 0 24 24"><path d="M9 11a4 4 0 1 0 0-8 4 4 0 0 0 0 8Z"/><path d="M2 21c0-3.900 3.100-7 7-7s7 3.100 7 7"/><path d="M16 3.500a4 4 0 0 1 0 7.500M18 14.500c2.400.800 4 3.200 4 6.500"/></svg><b>لفريقك</b><span>كله</span></li><li><svg viewBox="0 0 24 24"><path d="M12 3l7 3v5c0 4.500-3 8-7 10-4-2-7-5.500-7-10V6z"/><path d="M9 12l2.200 2.200L15.500 10"/></svg><b>مشمول</b><span>في الضمان</span></li><li><svg viewBox="0 0 24 24"><path d="M6.600 3.500h2.600l1.400 4-1.900 1.300a11 11 0 0 0 6.500 6.500l1.300-1.900 4 1.400v2.600a2 2 0 0 1-2.200 2A16.500 16.500 0 0 1 4.600 5.700a2 2 0 0 1 2-2.200Z"/></svg><b>دعم هاتفي</b><span>مدى الحياة</span></li></ul>
+          <div class="crs-syl"><span class="crs-syl-t">ماذا ستتعلّم</span><ol><li>تحميل الورق وضبط الشد وتفادي الميلان</li><li>العناية برأس الطباعة، والتعامل مع الحبر، وتنظيف النوزلات</li><li>المعايرة لتخرج القطع المطبوعة بالمقاس الصحيح</li><li>إرسال الملفات من برنامج CAD دون أخطاء</li><li>حل المشاكل البسيطة بنفسك قبل أن تتصل بنا</li></ol></div>
+          <div class="crs-foot"><span class="crs-note">يُحدَّد مع التركيب · بدون أي تكلفة إضافية</span><a class="btn y" href="#contact" data-course="ops">اسأل عنه <i class="ar">←</i></a></div>
+        </article>
+    </div>
     <div class="flow" data-rs>
       <div><b>1</b><span>أخبرنا بمستواك</span></div>
       <div><b>2</b><span>احجز مكانك</span></div>
@@ -372,28 +389,61 @@
   </div></div>
 </section>
 
-<!-- ===== تواصل: لوحة واحدة بصورة ===== -->
-<section class="sec light contact" id="contact">
-  <div class="wrap">
-    <div class="panel" data-clip>
-      <img class="panel-bg" loading="lazy" src="assets/img/owner-client.webp" alt="" width="1600" height="900">
-      <div class="panel-c">
-        <span class="tag">تواصل معنا</span>
-        <h2>جاهز لتطوير <em>مصنعك؟</em></h2>
-        <p>أخبرنا بحجم إنتاجك وميزانيتك، ونرشّح لك الماكينة أو الكورس أو الخدمة الأنسب — بعرض سعر واضح وخيارات تقسيط، في نفس اليوم.</p>
-        <div class="cta-row">
-          <a class="btn y lg" href="https://wa.me/201020007966?text=أرغب%20في%20استشارة%20مجانية" target="_blank" rel="noopener">
-            <svg class="wa-ic" viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path class="b" d="M12 2a10 10 0 0 0-8.600 15.100L2 22l5-1.300A10 10 0 1 0 12 2Z"/><path class="h" d="M9.300 7.600c-1.300 2.900 4.200 8.400 7.100 7.100l.9-1.700-2.200-1.200-1 .9c-1.100-.5-2.300-1.700-2.800-2.800l.9-1L11 6.700Z"/></svg>
-            راسلنا على واتساب</a>
-          <a class="btn ghost lg" href="tel:+201020007966">اتصل بنا</a>
-        </div>
-      </div>
-      <ul class="panel-info">
-        <li><span>هاتف / واتساب</span><a href="tel:+201020007966" dir="ltr">+20 102 000 7966</a></li>
-        <li><span>البريد الإلكتروني</span><a href="mailto:info@gerbertogether.com" dir="ltr">info@gerbertogether.com</a></li>
-        <li><span>ساعات العمل</span><b>السبت – الخميس · 9 صباحاً – 6 مساءً</b></li>
+<!-- ===== تواصل: فورم طلب عرض سعر + بيانات التواصل (من الموقع الأصلي) ===== -->
+<section class="sec contact-x" id="contact">
+  <div class="cx-bg" aria-hidden="true"><img loading="lazy" src="assets/img/owner-client.webp" alt="" width="1600" height="900"><i class="cx-aur a1"></i><i class="cx-aur a2"></i></div>
+  <div class="wrap cx">
+    <div class="cx-info">
+      <span class="tag">تواصل معنا</span>
+      <h2 class="rh">جاهز لتطوير <em>مصنعك؟</em></h2>
+      <p class="cx-lead" data-r>أخبرنا بحجم إنتاجك وميزانيتك، ونرشّح لك الماكينة أو الكورس أو الخدمة الأنسب — بعرض سعر واضح وخيارات تقسيط.</p>
+      <ul class="cx-list" data-rs>
+        <li><a href="tel:+201020007966"><i><svg viewBox="0 0 24 24"><path d="M6.600 3.500h2.600l1.400 4-1.900 1.300a11 11 0 0 0 6.500 6.500l1.300-1.900 4 1.400v2.600a2 2 0 0 1-2.200 2A16.500 16.500 0 0 1 4.600 5.700a2 2 0 0 1 2-2.200Z"/></svg></i><span><small>هاتف / واتساب</small><b dir="ltr">+20 10 2000 7966</b></span></a></li>
+        <li><a href="mailto:info@gerbertogether.com"><i><svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2.500"/><path d="m4 7 8 6 8-6"/></svg></i><span><small>البريد الإلكتروني</small><b dir="ltr">info@gerbertogether.com</b></span></a></li>
+        <li><div><i><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg></i><span><small>ساعات العمل</small><b>السبت – الخميس · 9 صباحاً – 6 مساءً</b></span></div></li>
       </ul>
+      <div class="cx-fast" data-r>
+        <b>أسرع طريقة للوصول إلينا</b>
+        <p>أرسل لنا رسالة على واتساب توضّح ما تحتاجه — بلوتر، أو مقعد في كورس، أو خدمة باترون، أو قطع غيار — وسنردّ عليك في نفس اليوم بعرض سعر واضح.</p>
+        <a class="btn wa-btn" href="https://wa.me/201020007966?text=أهلاً%20Gerber%20Together" target="_blank" rel="noopener"><svg class="wa-ic" viewBox="0 0 24 24" aria-hidden="true"><path class="b" d="M12 2a10 10 0 0 0-8.600 15.100L2 22l5-1.300A10 10 0 1 0 12 2Z"/><path class="h" d="M9.300 7.600c-1.300 2.900 4.200 8.400 7.100 7.100l.9-1.700-2.200-1.200-1 .9c-1.100-.5-2.300-1.700-2.800-2.800l.9-1L11 6.700Z"/></svg>أرسل رسالة الآن</a>
+      </div>
     </div>
+
+    <form class="qf" id="qf" novalidate data-r>
+      <div class="qf-head">
+        <span class="qf-kicker"><i></i>نموذج طلب عرض سعر</span>
+        <h3>اطلب عرض سعر، أو احجز كورساً، أو اسألنا أي شيء.</h3>
+        <p>املأ البيانات وسنجهّز لك رسالة جاهزة على واتساب — ونردّ عليك في نفس اليوم.</p>
+      </div>
+      <fieldset class="qf-types">
+        <legend>ما الذي تحتاجه؟ <em>(اختر واحداً أو أكثر)</em></legend>
+        <div class="qf-chips"><label class="qf-chip"><input type="checkbox" name="type" value="بلوتر طباعة الباترون" data-k="plotter"><span><svg viewBox="0 0 24 24"><path d="M6 9V3h12v6"/><rect x="3" y="9" width="18" height="8" rx="2"/><path d="M6 14h12v7H6z"/></svg>بلوتر طباعة الباترون</span></label><label class="qf-chip"><input type="checkbox" name="type" value="نظام رقمنة الباترون" data-k="digitizer"><span><svg viewBox="0 0 24 24"><path d="M4 8h3l2-3h6l2 3h3v12H4z"/><circle cx="12" cy="13.500" r="3.500"/></svg>نظام رقمنة الباترون</span></label><label class="qf-chip"><input type="checkbox" name="type" value="تصميم وتدريج الباترون" data-k="pattern"><span><svg viewBox="0 0 24 24"><circle cx="6" cy="6" r="3"/><circle cx="6" cy="18" r="3"/><path d="M8.600 7.600 20 18M8.600 16.400 20 6"/></svg>تصميم وتدريج الباترون</span></label><label class="qf-chip"><input type="checkbox" name="type" value="كورس تدريب" data-k="course"><span><svg viewBox="0 0 24 24"><path d="M2.500 9.500 12 5l9.500 4.500L12 14z"/><path d="M6.500 11.700V16c1.500 1.400 3.400 2 5.500 2s4-.600 5.500-2v-4.300"/></svg>كورس تدريب</span></label><label class="qf-chip"><input type="checkbox" name="type" value="قطع غيار وحبر وورق" data-k="parts"><span><svg viewBox="0 0 24 24"><path d="M3.500 8 12 3.500 20.500 8v8L12 20.500 3.500 16z"/><path d="M3.500 8 12 12.500 20.500 8M12 12.500v8"/></svg>قطع غيار وحبر وورق</span></label><label class="qf-chip"><input type="checkbox" name="type" value="استشارة عامة" data-k="consult"><span><svg viewBox="0 0 24 24"><path d="M4 5h16v11H9l-5 4z"/><path d="M8 9.500h8M8 12.500h5"/></svg>استشارة عامة</span></label></div>
+        <p class="qf-err" data-for="type">اختر نوع الطلب.</p>
+      </fieldset>
+      <div class="qf-course" hidden>
+        <label class="qf-f qf-sel"><select name="course"><option value="">اختر الكورس</option><option value="cad">تصميم وتدريج الباترون بالـ CAD</option><option value="plan">تخطيط الإنتاج وتوازن الخطوط</option><option value="ops">تشغيل وصيانة البلوتر (مجاناً مع كل ماكينة)</option></select><span>الكورس المطلوب</span></label>
+      </div>
+      <div class="qf-grid">
+        <label class="qf-f"><input name="name" autocomplete="name" placeholder=" " required><span>الاسم الكامل</span><p class="qf-err">اكتب اسمك.</p></label>
+        <label class="qf-f"><input name="company" autocomplete="organization" placeholder=" "><span>اسم المصنع / الشركة</span></label>
+        <label class="qf-f"><input name="phone" type="tel" inputmode="tel" autocomplete="tel" dir="ltr" placeholder=" " required><span>رقم الجوال (واتساب)</span><p class="qf-err">اكتب رقم جوال صحيح.</p></label>
+        <label class="qf-f"><input name="city" autocomplete="address-level2" placeholder=" "><span>المدينة</span></label>
+      </div>
+      <label class="qf-f qf-ta"><textarea name="msg" rows="4" placeholder=" "></textarea><span>تفاصيل الطلب (حجم الإنتاج، الميزانية، الموعد…)</span></label>
+      <div class="qf-pref" role="radiogroup" aria-label="طريقة التواصل المفضلة">
+        <span>طريقة التواصل المفضلة</span>
+        <label><input type="radio" name="pref" value="واتساب" checked><b>واتساب</b></label>
+        <label><input type="radio" name="pref" value="مكالمة هاتفية"><b>مكالمة هاتفية</b></label>
+      </div>
+      <button class="btn y lg qf-send" type="submit"><svg class="wa-ic" viewBox="0 0 24 24" aria-hidden="true"><path class="b" d="M12 2a10 10 0 0 0-8.600 15.100L2 22l5-1.300A10 10 0 1 0 12 2Z"/><path class="h" d="M9.300 7.600c-1.300 2.900 4.200 8.400 7.100 7.100l.9-1.700-2.200-1.200-1 .9c-1.100-.5-2.300-1.700-2.800-2.800l.9-1L11 6.700Z"/></svg><span>إرسال الطلب عبر واتساب</span><i class="ar">←</i></button>
+      <p class="qf-note">عند الإرسال يُفتح واتساب برسالة جاهزة تحتوي على بيانات طلبك. لا نشارك بياناتك مع أي جهة.</p>
+      <div class="qf-done" hidden>
+        <svg class="qf-check" viewBox="0 0 52 52"><circle cx="26" cy="26" r="24"/><path d="M15 27l7 7 15-16"/></svg>
+        <h3>طلبك جاهز!</h3>
+        <p>أكمل الإرسال من واتساب، وسيتواصل معك فريقنا في نفس اليوم.</p>
+        <div class="qf-done-row"><a class="btn y" id="qf-again" href="#" target="_blank" rel="noopener"><svg class="wa-ic" viewBox="0 0 24 24" aria-hidden="true"><path class="b" d="M12 2a10 10 0 0 0-8.600 15.100L2 22l5-1.300A10 10 0 1 0 12 2Z"/><path class="h" d="M9.300 7.600c-1.300 2.900 4.200 8.400 7.100 7.100l.9-1.700-2.200-1.200-1 .9c-1.100-.5-2.300-1.700-2.800-2.800l.9-1L11 6.700Z"/></svg>فتح واتساب مرة أخرى</a><button class="btn line" type="button" id="qf-new">طلب جديد</button></div>
+      </div>
+    </form>
   </div>
 </section>
 </main>
@@ -423,6 +473,6 @@
 
 <script src="vendor/gsap.min.js"></script>
 <script src="vendor/ScrollTrigger.min.js"></script>
-<script src="js/main.js?v=20261211d"></script>
+<script src="js/main.js?v=20261211e"></script>
 </body>
 </html>
