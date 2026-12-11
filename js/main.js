@@ -233,10 +233,17 @@
     const bar = $('.pre-bar i', pre), head = $('.pre-head', pre), big = $('.pre-big', pre);
     let loaded = 0;
     assets.forEach((a) => Promise.resolve(a).then(() => loaded++, () => loaded++));
-    const t0 = performance.now(), MIN = 1700, MAX = 6500, shown = { v: 0 };
-    gsap.timeline({ defaults: { ease: 'power3.out' } })
-      .from('.pre-logo', { autoAlpha: 0, y: 18, filter: 'blur(8px)', duration: 1 })
-      .from('.pre-meta', { autoAlpha: 0, duration: 0.6 }, 0.25)
+    const t0 = performance.now(), MIN = 2300, MAX = 6500, shown = { v: 0 };
+    // علامة اللوجو بتترسم بخط واحد، وبعدين تتملي بألوان الهوية والاسم يظهر تحتها
+    const mp = $$('.pre-mark path', pre);
+    mp.forEach((p) => { const L = p.getTotalLength(); gsap.set(p, { strokeDasharray: L, strokeDashoffset: L }); });
+    const enter = gsap.timeline({ defaults: { ease: 'power3.out' } })
+      .from('.pre-mark', { autoAlpha: 0, scale: 0.92, duration: 0.6 })
+      .to(mp, { strokeDashoffset: 0, duration: 1.3, ease: 'power2.inOut', stagger: 0.12 }, 0.1)
+      .to(mp, { fillOpacity: 1, duration: 0.6, stagger: 0.06 }, 1.15)
+      .to(mp, { strokeOpacity: 0, duration: 0.5 }, 1.5)
+      .from('.pre-word', { autoAlpha: 0, y: 14, filter: 'blur(8px)', duration: 0.9 }, 1.25)
+      .from('.pre-meta', { autoAlpha: 0, duration: 0.6 }, 0.35)
       .from(big, { autoAlpha: 0, x: -30, duration: 0.9 }, 0.2);
     const tick = () => {
       const el = performance.now() - t0;
@@ -247,7 +254,8 @@
       bar.style.transform = `scaleX(${shown.v})`;
       head.style.right = shown.v * 100 + '%';
       big.textContent = String(Math.round(shown.v * 100)).padStart(2, '0');
-      if (shown.v === 1) { gsap.ticker.remove(tick); exit(); }
+      // مانخرجش غير لما العلامة تكمل رسم وتتملي
+      if (shown.v === 1 && (enter.progress() === 1 || el > MAX)) { gsap.ticker.remove(tick); exit(); }
     };
     const exit = () => gsap.timeline({ onComplete: finish })
       .to('.pre-in, .pre-big', { autoAlpha: 0, y: -24, duration: 0.55, ease: 'power2.in', stagger: 0.05 })
