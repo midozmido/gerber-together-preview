@@ -17,7 +17,7 @@
 <meta property="og:image" content="https://midozmido.github.io/gerber-together-preview/assets/brand/og.jpg">
 <meta property="og:type" content="website">
 <link rel="preload" as="image" href="assets/plotter-sketch-light.webp">
-<link rel="stylesheet" href="css/main.css?v=20261211i">
+<link rel="stylesheet" href="css/main.css?v=20261211k">
 </head>
 <body>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true">
@@ -498,20 +498,35 @@
         <h3>سجّل في مسار، أو احجز تقييم مستواك، أو اطلب توريداً لمصنعك.</h3>
         <p>املأ البيانات وسنجهّز لك رسالة جاهزة على واتساب — ونردّ عليك في نفس اليوم.</p>
       </div>
+      <ol class="qf-steps" aria-label="خطوات التسجيل">
+        <li class="on" data-s="1"><b>1</b><span>المسار</span></li>
+        <li data-s="2"><b>2</b><span>بياناتك</span></li>
+        <li data-s="3"><b>3</b><span>التأكيد</span></li>
+        <i class="qf-bar" aria-hidden="true"><i></i></i>
+      </ol>
+      <div class="qf-step on" data-step="1">
+        <h4 class="qf-st"><em>الخطوة 1 من 3</em>ماذا تحتاج؟</h4>
       <fieldset class="qf-types">
         <legend>اختر المسار أو نوع الطلب <em>(واحد أو أكثر)</em></legend>
         <div class="qf-chips"><label class="qf-chip"><input type="checkbox" name="type" value="مسار الباترونيست الرقمي" data-k="t1"><span><svg viewBox="0 0 24 24"><path d="M2.500 9.500 12 5l9.500 4.500L12 14z"/><path d="M6.500 11.700V16c1.500 1.400 3.400 2 5.500 2s4-.600 5.500-2v-4.300"/></svg>مسار الباترونيست الرقمي</span></label><label class="qf-chip"><input type="checkbox" name="type" value="مسار رائدة الأعمال والبراند" data-k="t2"><span><svg viewBox="0 0 24 24"><path d="M9 3h6l-1 4 4 14H6l4-14z"/><path d="M10 7h4"/></svg>مسار رائدة الأعمال والبراند</span></label><label class="qf-chip"><input type="checkbox" name="type" value="مسار مخطط خطوط الإنتاج" data-k="t3"><span><svg viewBox="0 0 24 24"><path d="M4 20V4M4 20h16"/><path d="M8 16v-5M12 16V8M16 16v-3"/></svg>مسار مخطط خطوط الإنتاج</span></label><label class="qf-chip"><input type="checkbox" name="type" value="مسار فني تشغيل البلوتر" data-k="t4"><span><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M12 2.500v3M12 18.500v3M4.200 6.300l2.100 1.500M17.700 16.200l2.100 1.500M4.200 17.700l2.100-1.500M17.700 7.800l2.100-1.500"/></svg>مسار فني تشغيل البلوتر</span></label><label class="qf-chip"><input type="checkbox" name="type" value="توريد وحلول للمصانع (B2B)" data-k="b2b"><span><svg viewBox="0 0 24 24"><path d="M3 21V10l5 3V10l5 3V10l5 3V4h3v17z"/><path d="M7 17h2M12 17h2M17 17h2"/></svg>توريد وحلول للمصانع (B2B)</span></label><label class="qf-chip"><input type="checkbox" name="type" value="استشارة عامة" data-k="consult"><span><svg viewBox="0 0 24 24"><path d="M4 5h16v11H9l-5 4z"/><path d="M8 9.500h8M8 12.500h5"/></svg>استشارة عامة</span></label></div>
         <p class="qf-err" data-for="type">اختر المسار أو نوع الطلب.</p>
       </fieldset>
       <div class="qf-level">
-        <label class="qf-f qf-sel"><select name="level"><option value="">اختر مستواك (يساعدنا في تقييمك المبدئي)</option><option>مبتدئ تماماً</option><option>لدي خبرة في الباترون اليدوي</option><option>أعمل على برامج CAD بالفعل</option><option>مشرف أو مدير إنتاج</option><option>صاحب مصنع أو مشغل</option></select><span>مستواك الحالي</span></label>
+        <label class="qf-f qf-sel"><select name="level"><option value="">اختر مستواك</option><option>مبتدئ تماماً</option><option>لدي خبرة في الباترون اليدوي</option><option>أعمل على برامج CAD بالفعل</option><option>مشرف أو مدير إنتاج</option><option>صاحب مصنع أو مشغل</option></select><span>مستواك الحالي</span></label>
       </div>
+      </div>
+      <div class="qf-step" data-step="2" hidden>
+        <h4 class="qf-st"><em>الخطوة 2 من 3</em>بيانات التواصل</h4>
       <div class="qf-grid">
         <label class="qf-f"><input name="name" autocomplete="name" placeholder=" " required><span>الاسم الكامل</span><p class="qf-err">اكتب اسمك.</p></label>
         <label class="qf-f"><input name="company" autocomplete="organization" placeholder=" "><span>اسم المصنع / الشركة</span></label>
         <label class="qf-f"><input name="phone" type="tel" inputmode="tel" autocomplete="tel" dir="ltr" placeholder=" " required><span>رقم الجوال (واتساب)</span><p class="qf-err">اكتب رقم جوال صحيح.</p></label>
         <label class="qf-f"><input name="city" autocomplete="address-level2" placeholder=" "><span>المدينة</span></label>
       </div>
+      </div>
+      <div class="qf-step" data-step="3" hidden>
+        <h4 class="qf-st"><em>الخطوة 3 من 3</em>راجع طلبك وأرسله</h4>
+        <dl class="qf-sum" aria-live="polite"></dl>
       <label class="qf-f qf-ta"><textarea name="msg" rows="4" placeholder=" "></textarea><span>تفاصيل الطلب (حجم الإنتاج، الميزانية، الموعد…)</span></label>
       <div class="qf-pref" role="radiogroup" aria-label="طريقة التواصل المفضلة">
         <span>طريقة التواصل المفضلة</span>
@@ -519,6 +534,11 @@
         <label><input type="radio" name="pref" value="مكالمة هاتفية"><b>مكالمة هاتفية</b></label>
       </div>
       <button class="btn y lg qf-send" type="submit"><svg class="wa-ic" viewBox="0 0 24 24" aria-hidden="true"><path class="b" d="M12 2a10 10 0 0 0-8.600 15.100L2 22l5-1.300A10 10 0 1 0 12 2Z"/><path class="h" d="M9.300 7.600c-1.300 2.900 4.200 8.400 7.100 7.100l.9-1.700-2.200-1.200-1 .9c-1.100-.5-2.300-1.700-2.800-2.800l.9-1L11 6.700Z"/></svg><span>إرسال الطلب عبر واتساب</span><i class="ar">←</i></button>
+      </div>
+      <div class="qf-nav">
+        <button class="btn line qf-back" type="button" hidden><i class="ar" style="transform:scaleX(-1)">←</i> السابق</button>
+        <button class="btn n lg qf-next" type="button">التالي <i class="ar">←</i></button>
+      </div>
       <p class="qf-note">عند الإرسال يُفتح واتساب برسالة جاهزة تحتوي على بيانات طلبك. لا نشارك بياناتك مع أي جهة.</p>
       <div class="qf-done" hidden>
         <svg class="qf-check" viewBox="0 0 52 52"><circle cx="26" cy="26" r="24"/><path d="M15 27l7 7 15-16"/></svg>
@@ -556,6 +576,6 @@
 
 <script src="vendor/gsap.min.js"></script>
 <script src="vendor/ScrollTrigger.min.js"></script>
-<script src="js/main.js?v=20261211i"></script>
+<script src="js/main.js?v=20261211k"></script>
 </body>
 </html>

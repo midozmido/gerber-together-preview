@@ -156,6 +156,7 @@ h2{font-weight:800;font-size:clamp(19px,2.31vw,33.6px);line-height:1.3;margin-to
 h2 em{font-style:normal;color:var(--gold)}
 .dark h2 em,.why h2 em,.contact-x h2 em{color:var(--yellow)}
 .lead{font-size:13.3px;line-height:1.95;color:#4c6272;max-width:600px}
+.sec.dark .lead,.tracks .lead{color:#c5d5e1}
 .head.split{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:clamp(24px,4vw,64px);align-items:end;margin-bottom:clamp(36px,4.2vw,60px)}
 .media{position:relative}
 .media video{width:100%;aspect-ratio:16/9;object-fit:cover;border-radius:var(--r);box-shadow:0 40px 80px rgba(15,50,77,.22);background:var(--deep)}
@@ -209,9 +210,9 @@ h2 em{font-style:normal;color:var(--gold)}
 .svc-count span{font-size:16px;color:var(--mute)}
 
 /* ===== الأكاديمية ===== */
-.acad{display:grid;grid-template-columns:minmax(0,6fr) minmax(0,6fr);gap:clamp(32px,5.5vw,96px);align-items:start}
+.acad{display:grid;grid-template-columns:minmax(0,6fr) minmax(0,6fr);gap:clamp(32px,5.5vw,96px);align-items:center}
 .acad-media{position:relative;order:2;margin-bottom:34px}
-.media.tall video{aspect-ratio:4/4.6}
+.media.tall video{aspect-ratio:4/3.6}
 .acad-pic{position:absolute;inset-inline-start:-30px;bottom:-34px;width:48%}
 .acad-pic img{aspect-ratio:4/3;object-fit:cover;border-radius:20px;border:6px solid var(--bg);box-shadow:0 26px 50px rgba(15,50,77,.22)}
 .acad-copy .lead{margin-top:18px}
@@ -243,7 +244,8 @@ h2 em{font-style:normal;color:var(--gold)}
 .counts span{display:block;margin-top:10px;color:var(--mute);font-size:15.5px}
 
 /* ===== شريط الصور ===== */
-.strip{background:var(--bg);padding-top:clamp(56px,6vw,96px);overflow:hidden}
+.strip{background:var(--bg);padding-block:clamp(56px,6vw,96px);overflow:hidden}
+.strip .mq{margin-inline:var(--pad);border-radius:22px}
 .mq{overflow:hidden}
 .mq-track{display:flex;gap:20px;width:max-content}
 .mq img{height:clamp(170px,20vw,290px);width:auto;border-radius:22px;flex:none}
@@ -425,7 +427,7 @@ html.is-loading,html.is-loading body{overflow:hidden}
 .qf-f>span{position:absolute;inset-inline-start:17px;top:17px;font-size:14px;color:#7b8fa0;pointer-events:none;transition:top .25s,font-size .25s,color .25s}
 .qf-f input:focus,.qf-f textarea:focus,.qf-f select:focus{border-color:var(--yellow);background:#fff;box-shadow:0 0 0 4px rgba(226,156,41,.14)}
 .qf-f input:focus+span,.qf-f input:not(:placeholder-shown)+span,.qf-f textarea:focus+span,.qf-f textarea:not(:placeholder-shown)+span,.qf-sel>span{top:8px;font-size:11.5px;color:var(--gold)}
-.qf-sel select{cursor:pointer;background-image:linear-gradient(45deg,transparent 50%,#7b8fa0 50%),linear-gradient(135deg,#7b8fa0 50%,transparent 50%);background-position:22px 24px,16px 24px;background-size:6px 6px;background-repeat:no-repeat}
+.qf-sel select{cursor:pointer;padding-inline-end:46px;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23A86C10' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E");background-repeat:no-repeat;background-size:18px 18px;background-position:left 16px center}
 .qf-ta{margin-top:14px}
 .qf-err{display:none;margin-top:6px;font-size:12px;color:#C2410C}
 .qf .bad input,.qf .bad textarea{border-color:#E8763A;background:#FFF6F1}
@@ -452,6 +454,29 @@ html.is-loading,html.is-loading body{overflow:hidden}
 .qf-done p{font-size:14px;line-height:1.8;color:#5b6f7d;max-width:340px}
 .qf-done-row{display:flex;flex-wrap:wrap;justify-content:center;gap:10px;margin-top:10px}
 .qf-done .btn .wa-ic{width:20px;height:20px}.qf-done .btn .wa-ic .b{fill:var(--navy)}.qf-done .btn .wa-ic .h{fill:var(--yellow)}
+
+/* ===== الفورم خطوات ===== */
+.qf-steps{position:relative;display:grid;grid-template-columns:repeat(3,1fr);margin-top:22px;padding-top:4px}
+.qf-steps li{position:relative;z-index:1;display:flex;flex-direction:column;align-items:center;gap:6px;font-size:12.5px;font-weight:600;color:#8296a5;transition:color .35s}
+.qf-steps b{display:grid;place-items:center;width:36px;height:36px;border-radius:50%;background:#fff;border:2px solid rgba(15,50,77,.15);font-size:14px;color:#8296a5;transition:all .4s}
+.qf-steps li.on,.qf-steps li.done{color:var(--navy)}
+.qf-steps li.on b{border-color:var(--yellow);background:var(--yellow);color:var(--navy);box-shadow:0 0 0 6px rgba(226,156,41,.18)}
+.qf-steps li.done b{border-color:var(--navy);background:var(--navy);color:#fff}
+.qf-bar{position:absolute;top:22px;inset-inline:16.66%;height:2px;background:rgba(15,50,77,.12);z-index:0}
+.qf-bar i{position:absolute;inset-block:0;right:0;width:100%;background:var(--yellow);transform:scaleX(var(--qp,0));transform-origin:right;transition:transform .5s cubic-bezier(.2,.7,.2,1)}
+.qf-step[hidden]{display:none}
+.qf-st{margin-top:24px;font-weight:800;font-size:16px;line-height:1.5;color:var(--navy)}
+.qf-st em{display:block;font-style:normal;font-weight:600;font-size:12px;color:var(--gold);margin-bottom:2px}
+.qf-step .qf-types{margin-top:14px}
+.qf-sum{display:grid;gap:8px;margin-top:14px;padding:16px 18px;border-radius:18px;background:#F7F5F0;border:1px solid rgba(15,50,77,.08)}
+.qf-sum div{display:grid;grid-template-columns:120px 1fr;gap:10px;font-size:13.5px;line-height:1.7}
+.qf-sum dt{color:#7b8fa0}
+.qf-sum dd{font-weight:600;color:var(--navy);overflow-wrap:anywhere}
+.qf-step[data-step="3"] .qf-ta{margin-top:14px}
+.qf-nav{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-top:22px}
+.qf-nav .qf-next{margin-inline-start:auto;min-width:170px}
+.qf-nav [hidden]{display:none}
+.qf-step[data-step="3"] .qf-send{margin-top:18px}
 
 /* ===== خلفيات من شغل الصناعة: مخدة القص، قطع الباترون، والمازورة ===== */
 .sec.mat{background-image:linear-gradient(rgba(15,50,77,.045) 1px,transparent 1px),linear-gradient(90deg,rgba(15,50,77,.045) 1px,transparent 1px),linear-gradient(rgba(15,50,77,.025) 1px,transparent 1px),linear-gradient(90deg,rgba(15,50,77,.025) 1px,transparent 1px);
@@ -640,6 +665,8 @@ html.is-loading,html.is-loading body{overflow:hidden}
   .qf{border-radius:24px}
   .qf-chips{grid-template-columns:repeat(2,minmax(0,1fr))}
   .qf-grid{grid-template-columns:minmax(0,1fr)}
+  .qf-sum div{grid-template-columns:96px 1fr}
+  .qf-nav .qf-next{min-width:0;flex:1}
   .pp{opacity:.6}.p1,.p3,.p5,.p6{width:120px;height:140px}
   .tape{height:34px}
   .pstats li{padding-inline-end:8px}.pstats li+li{padding-inline-start:12px}

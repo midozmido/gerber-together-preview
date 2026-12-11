@@ -315,9 +315,46 @@
     $$('[data-track]').forEach((b) => b.addEventListener('click', () => {
       const k = b.dataset.track;
       if (k !== 'level') { const c = types.find((x) => x.dataset.k === k); if (c) c.checked = true; }
+      if (typeof go === 'function' && step !== 1) go(1);
       $('.qf-types', qf).classList.remove('bad');
       setTimeout(() => (k === 'level' ? levelSel : $('input[name="name"]', qf)).focus({ preventScroll: true }), 900);
     }));
+    const stepsEl = $$('.qf-step', qf), dots = $$('.qf-steps li', qf), back = $('.qf-back', qf), next = $('.qf-next', qf), bar = $('.qf-bar', qf);
+    let step = 1;
+    const val = (n) => (qf.elements[n].value || '').trim();
+    const checkStep = (n) => {
+      let good = true;
+      const mark = (el, bad) => { el.classList.toggle('bad', bad); if (bad) good = false; };
+      if (n === 1) mark($('.qf-types', qf), !types.some((c) => c.checked));
+      if (n === 2) {
+        mark(qf.elements.name.closest('.qf-f'), val('name').length < 2);
+        mark(qf.elements.phone.closest('.qf-f'), val('phone').replace(/[^\d]/g, '').length < 8);
+      }
+      if (!good) { const first = $('.qf-step:not([hidden]) .bad', qf); first && first.scrollIntoView({ behavior: 'smooth', block: 'center' }); }
+      return good;
+    };
+    const fillSum = () => {
+      const rows = [['المسار / الطلب', types.filter((c) => c.checked).map((c) => c.value).join('، ')], ['المستوى', levelSel.value],
+        ['الاسم', val('name')], ['المصنع / الشركة', val('company')], ['الجوال', val('phone')], ['المدينة', val('city')]].filter((r) => r[1]);
+      const dl = $('.qf-sum', qf); dl.textContent = '';
+      rows.forEach(([k, v]) => { const d = document.createElement('div'), dt = document.createElement('dt'), dd = document.createElement('dd'); dt.textContent = k; dd.textContent = v; d.append(dt, dd); dl.append(d); });
+    };
+    const go = (n) => {
+      const dir = n > step ? 1 : -1; step = n;
+      stepsEl.forEach((s) => (s.hidden = +s.dataset.step !== n));
+      dots.forEach((d) => { const s = +d.dataset.s; d.classList.toggle('on', s === n); d.classList.toggle('done', s < n); });
+      bar.style.setProperty('--qp', (n - 1) / 2);
+      back.hidden = n === 1; next.hidden = n === 3;
+      if (n === 3) fillSum();
+      const cur = stepsEl[n - 1];
+      if (!still) gsap.fromTo(cur, { x: dir * -40, autoAlpha: 0 }, { x: 0, autoAlpha: 1, duration: 0.45, ease: 'power3.out' });
+      const f = $('input:not([type=checkbox]):not([type=radio]), textarea', cur); f && setTimeout(() => f.focus({ preventScroll: true }), 300);
+      const top = qf.getBoundingClientRect().top; if (top < 0) qf.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    };
+    next.addEventListener('click', () => { if (checkStep(step)) go(step + 1); });
+    back.addEventListener('click', () => go(step - 1));
+    // Enter في الخطوات الأولى = التالي (مش إرسال)
+    qf.addEventListener('keydown', (ev) => { if (ev.key === 'Enter' && ev.target.tagName === 'INPUT' && step < 3) { ev.preventDefault(); next.click(); } });
     let lastUrl = '';
     qf.addEventListener('submit', (e) => {
       e.preventDefault();
@@ -329,7 +366,7 @@
       mark($('.qf-types', qf), !picked.length);
       mark(qf.elements.name.closest('.qf-f'), v('name').length < 2);
       mark(qf.elements.phone.closest('.qf-f'), phone.replace('+', '').length < 8);
-      if (!ok) { const first = $('.bad', qf); first && first.scrollIntoView({ behavior: 'smooth', block: 'center' }); return; }
+      if (!ok) { go($('.qf-types', qf).classList.contains('bad') ? 1 : 2); return; }
       const lines = ['طلب جديد من موقع جربر توجيذر', '', 'الاسم: ' + v('name')];
       if (v('company')) lines.push('المصنع / الشركة: ' + v('company'));
       lines.push('الجوال: ' + v('phone'));
@@ -343,7 +380,7 @@
       $('#qf-again').href = lastUrl;
       $('.qf-done', qf).hidden = false;
     });
-    $('#qf-new').addEventListener('click', () => { qf.reset(); $('.qf-done', qf).hidden = true; });
+    $('#qf-new').addEventListener('click', () => { qf.reset(); $('.qf-done', qf).hidden = true; go(1); });
   }
 
 
