@@ -467,7 +467,8 @@ html.is-loading,html.is-loading body{overflow:hidden}
 .p5{width:clamp(130px,12vw,190px);height:clamp(152px,14vw,222px);right:-2%;top:30%}
 .p6{width:clamp(140px,13vw,200px);height:clamp(178px,16.5vw,254px);left:-3%;bottom:18%}
 .tape{position:absolute;z-index:0;left:-10%;right:-10%;bottom:9%;height:46px;transform:rotate(-4deg);pointer-events:none;overflow:hidden;filter:drop-shadow(0 10px 14px rgba(15,50,77,.15));opacity:.85}
-.tape img{height:46px;width:auto;max-width:none;will-change:transform}
+/* المازورة متكررة وأعرض من الشاشة بكتير، فمهما اتسحبت مفيش طرف بيبان */
+.tape-s{position:absolute;top:0;bottom:0;left:-100%;width:300%;background:url(../assets/brand/tape.svg) 0 0/auto 100% repeat-x;will-change:transform}
 .pat{overflow:clip}
 /* الخدمات: توهج متحرك هادي في الخلفية */
 #services::after{content:"";position:absolute;z-index:0;width:620px;height:620px;left:-160px;bottom:-260px;border-radius:50%;background:radial-gradient(closest-side,rgba(30,92,138,.55),transparent);filter:blur(40px);animation:aur 18s ease-in-out infinite alternate;pointer-events:none}
@@ -559,7 +560,7 @@ html.is-loading,html.is-loading body{overflow:hidden}
   .qf-chips{grid-template-columns:repeat(2,minmax(0,1fr))}
   .qf-grid{grid-template-columns:minmax(0,1fr)}
   .pp{opacity:.6}.p1,.p3,.p5,.p6{width:120px;height:140px}
-  .tape{height:34px}.tape img{height:34px}
+  .tape{height:34px}
   .pstats li{padding-inline-end:8px}.pstats li+li{padding-inline-start:12px}
   .pstats b{font-size:26px}.pstats li:nth-child(2) b{font-size:15px}.pstats b em{font-size:12px}.pstats li>span{font-size:12.5px}
   .thumbs{grid-template-columns:1fr 1fr;gap:12px}

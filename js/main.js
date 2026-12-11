@@ -457,7 +457,7 @@
   // قطع الباترون بتطفو وتلف مع السكرول، والمازورة بتتسحب
   $$('.pp').forEach((el, i) => gsap.fromTo(el, { yPercent: 40 + (i % 3) * 20, rotate: (i % 2 ? -1 : 1) * (10 + i * 3) },
     { yPercent: -60 - (i % 2) * 30, rotate: (i % 2 ? 1 : -1) * (14 + i * 2), ease: 'none', scrollTrigger: { trigger: el.parentElement, start: 'top bottom', end: 'bottom top', scrub: true } }));
-  gsap.fromTo('.tape img', { x: 0 }, { x: () => innerWidth * 0.35, ease: 'none', scrollTrigger: { trigger: '#pattern', start: 'top bottom', end: 'bottom top', scrub: true, invalidateOnRefresh: true } });
+  gsap.fromTo('.tape-s', { x: 0 }, { x: () => innerWidth * 0.35, ease: 'none', scrollTrigger: { trigger: '#pattern', start: 'top bottom', end: 'bottom top', scrub: true, invalidateOnRefresh: true } });
   gsap.from('.ftr-in > *', { y: 30, autoAlpha: 0, duration: 0.8, stagger: 0.1, ease: 'power3.out', scrollTrigger: { trigger: '.ftr', start: 'top 92%', toggleActions: TA } });
 
   // الأزرار الكبيرة بتنجذب للماوس شوية (ديسكتوب)
