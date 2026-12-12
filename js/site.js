@@ -77,13 +77,13 @@ function initForm(f){
 if(!on){free();cloths.forEach(c=>c.state.drop=1);return}
 const lines=(el,o)=>{o=o||{};if(!SP)return G.from(el,{autoAlpha:0,y:30,...o});
   return SP.create(el,{type:"lines",mask:"lines",linesClass:"ln",autoSplit:true,onSplit:s=>G.fromTo(s.lines,{yPercent:125},{yPercent:0,duration:1.1,stagger:.12,ease:"power4.out",...o})})};
-const ready=Promise.race([Promise.all([document.fonts.ready,new Promise(r=>{if(!cloths[0])return r();cloths[0].onready=r;if(cloths[0].ready)r()})]),new Promise(r=>setTimeout(r,1100))]);
+const ready=Promise.race([Promise.all([document.fonts.ready,new Promise(r=>{if(!cloths[0])return r();cloths[0].onready=r;if(cloths[0].ready)r()})]),new Promise(r=>setTimeout(r,700))]);
 let first=true;try{first=!sessionStorage.gt;sessionStorage.gt=1}catch(e){}
 ready.then(()=>{
   G.set(".drop",{visibility:"visible"});G.set(bars,{y:0,yPercent:0});G.set(dl,{autoAlpha:1});free();
   const tl=G.timeline({onComplete:()=>G.set(".drop",{visibility:"hidden"})});
-  if(first)tl.fromTo(dl,{scale:.86},{scale:1,duration:.7,ease:"power3.out"});
-  tl.to(dl,{autoAlpha:0,duration:.25}).to(bars,{yPercent:-101,duration:.85,stagger:{each:.08,from:"end"},ease:"power4.inOut"},"-=.15").add("in","-=.55");
+  if(first)tl.fromTo(dl,{scale:.86},{scale:1,duration:.4,ease:"power3.out"});
+  tl.to(dl,{autoAlpha:0,duration:.25}).to(bars,{yPercent:-101,duration:.7,stagger:{each:.06,from:"end"},ease:"power4.inOut"},"-=.15").add("in","-=.6");
   const h1=$("[data-h1]");if(h1)lines(h1,{delay:tl.labels.in});
   const di=$$("[data-in]");if(di.length)tl.fromTo(di,{y:26,autoAlpha:0},{y:0,autoAlpha:1,duration:.8,stagger:.1,ease:"power3.out"},"in+=.25");
   if(cloths[0]&&!cloths[0].ready){/* القماش لسه بيتجهّز: الفيديو نفسه يتفرد، والقماش يكمّل بعده */cloths[0].state.drop=1;tl.fromTo("[data-cloth]",{clipPath:"inset(0 0 100% 0)"},{clipPath:"inset(0 0 0% 0)",duration:1.1,ease:"power4.inOut",clearProps:"clipPath"},"in")}
